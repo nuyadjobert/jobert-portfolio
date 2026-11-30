@@ -11,6 +11,7 @@ interface Entry {
   id: string;
   keywords: string[];
   answer: string;
+  boost?: number; // extra points when any keyword matches (for very specific entries)
 }
 
 const knowledge: Entry[] = [
@@ -27,11 +28,26 @@ const knowledge: Entry[] = [
       "You're welcome! Feel free to ask anything else about Jobert's background, skills, or projects.",
   },
   {
+    id: 'about-bot',
+    boost: 5,
+    keywords: [
+      'made of', 'what are you', 'how do you work', 'how does this work',
+      'how were you built', 'how are you built', 'who built you',
+      'who made you', 'who created you', 'tech behind', 'powered by',
+      'are you ai', 'are you a bot', 'are you a robot', 'are you real',
+      'how does this chatbot work', 'what is this assistant',
+      'what is this chatbot', 'ai assistant',
+    ],
+    answer:
+      "I'm Lourd Zion, a portfolio chatbot created by Jobert. I'm not a large language model. I work from answers Jobert wrote himself, and I match your question to the best one using keywords.\n\n" +
+      "I'm built with Angular and TypeScript on the front end, and a serverless function hosted on Vercel handles the matching. That's why I can only answer questions about Jobert's background, education, skills, work experience, and projects.",
+  },
+  {
     id: 'profile',
     keywords: [
       'who is jobert', 'about jobert', 'tell me about jobert', 'who is he',
       'about him', 'tell me about yourself', 'introduce yourself',
-      'who are you', 'profile', 'background', 'about', 'interests',
+      'who are you', 'profile', 'background', 'interests',
     ],
     answer:
       "Jobert Noyad is an app and web developer based in Tagum City, Davao del Norte, Philippines.\n\n" +
@@ -55,7 +71,7 @@ const knowledge: Entry[] = [
       'skills', 'skill', 'technical skills', 'technologies', 'technology',
       'tech stack', 'stack', 'programming', 'programming languages',
       'languages', 'frameworks', 'framework', 'what can you do', 'what do you know',
-      'java', 'php', 'javascript', 'typescript', 'angular', 'laravel',
+      'java', 'php', 'javascript', 'typescript',
       'flutter', 'kotlin', 'dart', 'tailwind',
     ],
     // TODO: check the mobile line and add any other tools (databases, Figma, etc.)
@@ -74,6 +90,7 @@ const knowledge: Entry[] = [
       'angular project', 'angular framework', 'use angular', 'uses angular',
       'using angular', 'experience with angular', 'work with angular',
       'worked with angular', 'angular experience', 'know angular',
+      'angular', 'how about angular', 'what about angular',
     ],
     answer:
       "Yes, Angular is one of Jobert's main web frameworks. He used it, together with Laravel, to build:\n\n" +
@@ -89,6 +106,7 @@ const knowledge: Entry[] = [
       'laravel project', 'laravel framework', 'use laravel', 'uses laravel',
       'using laravel', 'experience with laravel', 'work with laravel',
       'worked with laravel', 'laravel experience', 'know laravel',
+      'laravel', 'how about laravel', 'what about laravel',
     ],
     answer:
       "Yes, Laravel is one of Jobert's main back-end frameworks. He used it, together with Angular, to build:\n\n" +
@@ -110,6 +128,22 @@ const knowledge: Entry[] = [
       "These roles helped him develop communication, teamwork, customer service, and workplace skills.",
   },
   {
+    id: 'contribution',
+    boost: 10,
+    keywords: [
+      'contribution', 'contributions', 'contribute', 'contributed',
+      'his role', 'role in', 'what did he do', 'responsibilities',
+      'responsibility', 'part in',
+    ],
+    // TODO: replace with Jobert's real contribution to each project.
+    answer:
+      "Jobert worked on these projects:\n\n" +
+      "- Registrar Management System: built with Angular and Laravel\n" +
+      "- Minute Burger Inventory System: built with Angular and Laravel\n" +
+      "- TheoBroTect: a cacao disease detection project for farmers\n\n" +
+      "Ask me about any of them for more details.",
+  },
+  {
     id: 'projects',
     keywords: [
       'projects', 'project', 'portfolio', 'what has he built', 'built',
@@ -125,7 +159,7 @@ const knowledge: Entry[] = [
   },
   {
     id: 'theobrotect',
-    keywords: ['theobrotect', 'cacao', 'cocoa', 'disease detection', 'cacao disease', 'farmers'],
+    keywords: ['theobrotect', 'theobortect', 'theobotect', 'theobrotec', 'cacao', 'cocoa', 'disease detection', 'cacao disease', 'farmers'],
     // TODO: add the technologies used, your role, and the project link
     answer:
       "TheoBroTect is a cacao disease detection project designed to help farmers identify diseases in their cacao crops.",
@@ -192,7 +226,7 @@ function scoreEntry(paddedQuestion: string, entry: Entry): number {
     }
   }
 
-  return total;
+  return total > 0 ? total + (entry.boost ?? 0) : 0;
 }
 
 function findAnswer(question: string): string {
