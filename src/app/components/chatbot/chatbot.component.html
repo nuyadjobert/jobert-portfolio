@@ -1,0 +1,82 @@
+<!-- Floating Chat Button -->
+
+<!-- Lourd Zion Assistant -->
+<div class="lourd-assistant">
+
+    <!-- Speech Bubble -->
+    <div class="lourd-greeting" *ngIf="!isOpen && showGreeting">
+        {{ greetings[currentGreeting] }}
+    </div>
+
+    <!-- Floating Chat Button -->
+    <button class="chat-toggle" (click)="toggleChat()" [attr.aria-label]="isOpen ? 'Close chat' : 'Open Lourd Zion'">
+        <img *ngIf="!isOpen" src="assets/AI_image.png" alt="Lourd Zion" class="chat-logo" />
+        <span *ngIf="isOpen">✕</span>
+    </button>
+
+</div>
+
+
+<!-- Chat Window -->
+<div class="chat-window" *ngIf="isOpen">
+
+    <!-- Header -->
+    <div class="chat-header">
+        <div class="bot-avatar">
+            <img src="assets/AI_image.png" alt="Lourd Zion" />
+        </div>
+
+        <div class="bot-info">
+            <h3>Lourd Zion</h3>
+            <p><span class="online-dot"></span> Online · Jobert's AI Assistant</p>
+        </div>
+
+        <button class="close-button" (click)="toggleChat()">✕</button>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-body">
+
+        <div *ngFor="let message of messages" class="message-row" [class.user-row]="message.role === 'user'">
+            <div class="message-bubble" [class.user-message]="message.role === 'user'"
+                [class.bot-message]="message.role === 'assistant'">
+                {{ message.content }}
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="message-row" *ngIf="isLoading">
+            <div class="message-bubble bot-message typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Suggested Questions -->
+        <div class="suggestions" *ngIf="messages.length === 1 && !isLoading">
+            <p>Suggested questions</p>
+
+            <button *ngFor="let question of suggestedQuestions" (click)="useSuggestion(question)">
+                {{ question }}
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Input -->
+    <form class="chat-input-area" (ngSubmit)="sendMessage()">
+        <input type="text" name="userInput" [(ngModel)]="userInput" placeholder="Ask Lourd Zion anything..."
+            autocomplete="off" [disabled]="isLoading" maxlength="1000" />
+
+        <button type="submit" [disabled]="!userInput.trim() || isLoading" aria-label="Send message">
+            ➤
+        </button>
+    </form>
+
+    <!-- Footer -->
+    <div class="chat-footer">
+        Powered by AI · Lourd Zion for Jobert Noyad
+    </div>
+
+</div>

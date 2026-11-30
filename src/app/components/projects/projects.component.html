@@ -145,7 +145,6 @@
       </div>
 
       <!-- Applications -->
-      <!-- Applications -->
       <div class="mb-12" *ngIf="selectedProject.applications?.length">
         <p class="section-kicker mb-3">04 — Applications</p>
         <h2 class="font-display text-2xl font-bold mb-8">Two experiences. One system.</h2>
@@ -156,7 +155,7 @@
             <div class="flex items-center justify-between gap-4 mb-2">
               <h3 class="font-display text-xl font-bold">{{ app.name }}</h3>
               <span class="font-mono text-xs text-gold">
-                {{ (activeSlide[app.name] || 0) + 1 }} / {{ app.images?.length }}
+                {{ (activeSlide[app.name] || 0) + 1 }} / {{ app.images.length }}
               </span>
             </div>
             <p class="text-mute text-sm leading-6 mb-5">{{ app.description }}</p>

@@ -1,11 +1,17 @@
+
 import { Component, HostListener } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CursorGlowDirective } from './components/directives/cursor-glow.directive';
+import { ChatbotComponent } from './components/chatbot/chatbot.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CursorGlowDirective],
+  imports: [
+    RouterOutlet,
+    CursorGlowDirective,
+    ChatbotComponent
+  ],
   templateUrl: './app.component.html',
 })
 export class AppComponent {
