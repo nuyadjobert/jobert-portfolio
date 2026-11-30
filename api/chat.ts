@@ -278,6 +278,38 @@ function findAnswer(question: string): string {
   return best.answer;
 }
 
+/* ------------------------------------------------------------------ *
+ *  RATE LIMIT (basic spam protection)
+ *  Best-effort: serverless instances don't share memory, but this
+ *  stops a single script from flooding one instance.
+ * ------------------------------------------------------------------ */
+
+const MAX_MESSAGE_LENGTH = 300;
+const MAX_REQUESTS_PER_MINUTE = 20;
+
+const hits = new Map<string, { count: number; start: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+
+  // Clean up old entries so the map doesn't grow forever
+  if (hits.size > 500) {
+    for (const [key, value] of hits) {
+      if (now - value.start > 60_000) hits.delete(key);
+    }
+  }
+
+  const entry = hits.get(ip);
+
+  if (!entry || now - entry.start > 60_000) {
+    hits.set(ip, { count: 1, start: now });
+    return false;
+  }
+
+  entry.count++;
+  return entry.count > MAX_REQUESTS_PER_MINUTE;
+}
+
 export default function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({
@@ -286,12 +318,27 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
+  const ip = String(req.headers['x-forwarded-for'] ?? 'unknown')
+    .split(',')[0]
+    .trim();
+
+  if (isRateLimited(ip)) {
+    return res.status(429).json({
+      success: false,
+      message: 'Too many messages. Please wait a minute and try again.',
+    });
+  }
+
   const { message } = req.body ?? {};
 
-  if (typeof message !== 'string' || !message.trim() || message.length > 1000) {
+  if (
+    typeof message !== 'string' ||
+    !message.trim() ||
+    message.length > MAX_MESSAGE_LENGTH
+  ) {
     return res.status(400).json({
       success: false,
-      message: 'Please provide a question of up to 1000 characters.',
+      message: `Please ask a question of up to ${MAX_MESSAGE_LENGTH} characters.`,
     });
   }
 
