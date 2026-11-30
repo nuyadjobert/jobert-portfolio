@@ -21,11 +21,16 @@ const EMBEDDING_MODEL = 'gemini-embedding-2';
 const EMBEDDING_DIMENSIONS = 1536;
 
 const CHAT_MODEL =
-  process.env['GEMINI_CHAT_MODEL'] || 'gemini-2.5-flash';
+  process.env['GEMINI_CHAT_MODEL'] || 'gemini-3.8-flash';
 
-// Tried in order. If one is overloaded or invalid, the next one is used.
+// Tried in order. If one is overloaded or invalid (404), the next one is used.
 const CHAT_MODELS = [
-  ...new Set([CHAT_MODEL, 'gemini-2.5-flash', 'gemini-2.5-flash-lite']),
+  ...new Set([
+    CHAT_MODEL,
+    'gemini-3.6-flash',
+    'gemini-3.1-flash-lite',
+    'gemini-2.5-flash-lite',
+  ]),
 ];
 
 const RETRYABLE_STATUSES = [429, 500, 502, 503, 504];
