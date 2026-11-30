@@ -3,12 +3,10 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { GoogleGenAI } from '@google/genai';
 import { createClient } from '@supabase/supabase-js';
 
-// Initialize Gemini
 const genAI = new GoogleGenAI({
   apiKey: process.env['GEMINI_API_KEY'] || '',
 });
 
-// Initialize Supabase
 const supabase = createClient(
   process.env['SUPABASE_URL'] || '',
   process.env['SUPABASE_SERVICE_ROLE_KEY'] || '',
@@ -22,6 +20,7 @@ const supabase = createClient(
 
 const EMBEDDING_MODEL = 'gemini-embedding-2';
 const EMBEDDING_DIMENSIONS = 1536;
+
 const CHAT_MODEL =
   process.env['GEMINI_CHAT_MODEL'] || 'gemini-3.8-flash';
 
@@ -37,7 +36,7 @@ export default async function handler(
   }
 
   try {
-    // 1. Check required environment variables
+    // 1. Validate environment variables
     if (
       !process.env['GEMINI_API_KEY'] ||
       !process.env['SUPABASE_URL'] ||
@@ -49,7 +48,7 @@ export default async function handler(
       });
     }
 
-    // 2. Get visitor question
+    // 2. Validate visitor question
     const { message } = req.body ?? {};
 
     if (
@@ -65,8 +64,7 @@ export default async function handler(
 
     const question = message.trim();
 
-    // 3. Generate question embedding using the SAME model
-    // and dimensions used during portfolio ingestion.
+    // 3. Generate question embedding
     const embeddingResponse = await genAI.models.embedContent({
       model: EMBEDDING_MODEL,
       contents: question,
@@ -85,7 +83,7 @@ export default async function handler(
       throw new Error('Failed to generate a valid question embedding.');
     }
 
-    // 4. Search relevant portfolio documents in Supabase
+    // 4. Retrieve relevant portfolio documents
     const { data: documents, error: searchError } =
       await supabase.rpc('match_portfolio_documents', {
         query_embedding: queryEmbedding,
@@ -102,7 +100,7 @@ export default async function handler(
       });
     }
 
-    // 5. Prepare retrieved context
+    // 5. Prepare portfolio context
     const context = (documents ?? [])
       .map((doc: { content: string }) => doc.content)
       .filter((content: string) => typeof content === 'string')
@@ -116,14 +114,18 @@ export default async function handler(
       });
     }
 
-    // 6. Generate grounded AI response using Gemini
-    const response = await genAI.models.generateContent({
-      model: CHAT_MODEL,
+    // 6. Generate response with automatic retries
+    let response;
 
-      contents: question,
+    const maxRetries = 2;
 
-      config: {
-        systemInstruction: `
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        response = await genAI.models.generateContent({
+          model: CHAT_MODEL,
+          contents: question,
+          config: {
+            systemInstruction: `
 You are Lourd Zion, the AI portfolio assistant for Jobert Noyad.
 
 Your purpose is to answer questions about Jobert's:
@@ -147,13 +149,36 @@ Rules:
 <portfolio_context>
 ${context}
 </portfolio_context>
-        `,
+            `,
+            temperature: 0.3,
+            maxOutputTokens: 400,
+          },
+        });
 
-        temperature: 0.3,
-        maxOutputTokens: 400,
-      },
-    });
+        break;
+      } catch (error) {
+        const status = (error as { status?: number }).status;
+        const retryable = [429, 500, 502, 503].includes(status ?? 0);
 
+        if (!retryable || attempt === maxRetries) {
+          throw error;
+        }
+
+        const delay = 1000 * Math.pow(2, attempt);
+
+        console.warn(
+          `Gemini request failed (${status}). Retrying in ${delay}ms...`
+        );
+
+        await new Promise(resolve => setTimeout(resolve, delay));
+      }
+    }
+
+    if (!response) {
+      throw new Error('Gemini did not return a response.');
+    }
+
+    // 7. Return generated answer
     const answer = response.text?.trim();
 
     if (!answer) {
