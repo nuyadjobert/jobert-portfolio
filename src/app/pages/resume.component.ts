@@ -27,4 +27,16 @@ export class ResumeComponent {
   print() {
     window.print();
   }
+
+  // Turns a list of strings OR objects into readable text.
+  joinItems(items: readonly unknown[], separator: string): string {
+    return items
+      .map(item => {
+        if (typeof item === 'string') return item;
+        const obj = item as { name?: string; label?: string; title?: string };
+        return obj.name ?? obj.label ?? obj.title ?? '';
+      })
+      .filter(Boolean)
+      .join(separator);
+  }
 }

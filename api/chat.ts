@@ -72,7 +72,9 @@ const knowledge: Entry[] = [
     keywords: [
       'skills', 'skill', 'technical skills', 'technologies', 'technology',
       'tech stack', 'stack', 'programming', 'programming languages',
-      'languages', 'frameworks', 'framework', 'what can you do', 'what do you know',
+      'languages', 'language use', 'languages use', 'language used', 'languages used',
+      'language does he use', 'languages does he use', 'coding language', 'coding languages',
+      'frameworks', 'framework', 'what can you do', 'what do you know',
       'java', 'php', 'javascript', 'typescript',
       'flutter', 'kotlin', 'dart', 'tailwind',
     ],
@@ -293,9 +295,16 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
+  const answer = findAnswer(message);
+
+  // Shows up in Vercel -> Logs, so you can see which questions to add keywords for.
+  if (answer === defaultAnswer) {
+    console.log('Unmatched question:', message.slice(0, 200));
+  }
+
   return res.status(200).json({
     success: true,
-    answer: findAnswer(message),
+    answer,
     suggestions,
   });
 }
