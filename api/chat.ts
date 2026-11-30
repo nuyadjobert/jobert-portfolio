@@ -54,7 +54,7 @@ const knowledge: Entry[] = [
     keywords: [
       'skills', 'skill', 'technical skills', 'technologies', 'technology',
       'tech stack', 'stack', 'programming', 'programming languages',
-      'languages', 'frameworks', 'what can you do', 'what do you know',
+      'languages', 'frameworks', 'framework', 'what can you do', 'what do you know',
       'java', 'php', 'javascript', 'typescript', 'angular', 'laravel',
       'flutter', 'kotlin', 'dart', 'tailwind',
     ],
@@ -65,6 +65,35 @@ const knowledge: Entry[] = [
       "- Web development: HTML5, CSS3, Angular, Laravel, Tailwind CSS\n" +
       "- Mobile development: Flutter and Kotlin\n" +
       "- Design: UI/UX design and prototyping",
+  },
+  {
+    id: 'angular',
+    keywords: [
+      'projects with angular', 'project with angular', 'built with angular',
+      'build with angular', 'build projects with angular', 'angular projects',
+      'angular project', 'angular framework', 'use angular', 'uses angular',
+      'using angular', 'experience with angular', 'work with angular',
+      'worked with angular', 'angular experience', 'know angular',
+    ],
+    answer:
+      "Yes, Angular is one of Jobert's main web frameworks. He used it, together with Laravel, to build:\n\n" +
+      "- The Registrar Management System\n" +
+      "- The Minute Burger Inventory System\n\n" +
+      "This portfolio website is also built with Angular.",
+  },
+  {
+    id: 'laravel',
+    keywords: [
+      'projects with laravel', 'project with laravel', 'built with laravel',
+      'build with laravel', 'build projects with laravel', 'laravel projects',
+      'laravel project', 'laravel framework', 'use laravel', 'uses laravel',
+      'using laravel', 'experience with laravel', 'work with laravel',
+      'worked with laravel', 'laravel experience', 'know laravel',
+    ],
+    answer:
+      "Yes, Laravel is one of Jobert's main back-end frameworks. He used it, together with Angular, to build:\n\n" +
+      "- The Registrar Management System\n" +
+      "- The Minute Burger Inventory System",
   },
   {
     id: 'experience',
@@ -109,7 +138,7 @@ const knowledge: Entry[] = [
     ],
     // TODO: add the technologies used, your role, and the project link
     answer:
-      "The Registrar Management System is a school registration and enrollment system built by Jobert.",
+      "The Registrar Management System is a school registration and enrollment system built by Jobert using Angular and Laravel.",
   },
   {
     id: 'inventory',
@@ -119,7 +148,7 @@ const knowledge: Entry[] = [
     ],
     // TODO: add the technologies used, your role, and the project link
     answer:
-      "The Minute Burger Inventory System is an inventory and cash count system designed for the store's crew and head crew.",
+      "The Minute Burger Inventory System is an inventory and cash count system designed for the store's crew and head crew, built by Jobert using Angular and Laravel.",
   },
   {
     id: 'contact',
@@ -135,7 +164,7 @@ const knowledge: Entry[] = [
 ];
 
 const defaultAnswer =
-  "I'm not sure about that one. I can tell you about Jobert's background, education, technical skills, work experience, and projects. What would you like to know?";
+  "I'm not sure about your question, but I can tell you about Jobert's background, education, technical skills, work experience, and projects. Try asking something like \"What are his skills?\" or \"Tell me about his projects.\"";
 
 const suggestions = ['Skills', 'Education', 'Work experience', 'Projects', 'Contact'];
 

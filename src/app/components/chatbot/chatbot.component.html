@@ -54,7 +54,7 @@
         </div>
 
         <!-- Suggested Questions -->
-        <div class="suggestions" *ngIf="messages.length === 1 && !isLoading">
+        <div class="suggestions" *ngIf="!isLoading">
             <p>Suggested questions</p>
 
             <button *ngFor="let question of suggestedQuestions" (click)="useSuggestion(question)">
