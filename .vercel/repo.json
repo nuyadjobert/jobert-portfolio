@@ -1,0 +1,11 @@
+{
+  "remoteName": "origin",
+  "projects": [
+    {
+      "id": "prj_wjHTNFtJkAHZ2NOhgr7nrKmI5E8S",
+      "name": "jobert-portfolio",
+      "directory": ".",
+      "orgId": "team_zKDhk5HkKo9bJHrBe7yHpwcE"
+    }
+  ]
+}

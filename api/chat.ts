@@ -1,4 +1,3 @@
-
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { GoogleGenAI } from '@google/genai';
 import { createClient } from '@supabase/supabase-js';
@@ -22,7 +21,105 @@ const EMBEDDING_MODEL = 'gemini-embedding-2';
 const EMBEDDING_DIMENSIONS = 1536;
 
 const CHAT_MODEL =
-  process.env['GEMINI_CHAT_MODEL'] || 'gemini-3.8-flash';
+  process.env['GEMINI_CHAT_MODEL'] || 'gemini-2.5-flash';
+
+// Tried in order. If one is overloaded or invalid, the next one is used.
+const CHAT_MODELS = [
+  ...new Set([CHAT_MODEL, 'gemini-2.5-flash', 'gemini-2.5-flash-lite']),
+];
+
+const RETRYABLE_STATUSES = [429, 500, 502, 503, 504];
+
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+function getStatus(error: unknown): number | undefined {
+  return (error as { status?: number }).status;
+}
+
+/**
+ * Generates the question embedding with a short retry,
+ * since the embedding call can also return 503/429.
+ */
+async function createQuestionEmbedding(
+  question: string
+): Promise<number[] | undefined> {
+  const maxAttempts = 3;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const embeddingResponse = await genAI.models.embedContent({
+        model: EMBEDDING_MODEL,
+        contents: question,
+        config: {
+          outputDimensionality: EMBEDDING_DIMENSIONS,
+        },
+      });
+
+      return embeddingResponse.embeddings?.[0]?.values;
+    } catch (error) {
+      const status = getStatus(error);
+
+      console.warn(
+        `Embedding request failed (${status}), attempt ${attempt + 1}`
+      );
+
+      if (
+        !RETRYABLE_STATUSES.includes(status ?? 0) ||
+        attempt === maxAttempts - 1
+      ) {
+        throw error;
+      }
+
+      await sleep(500 * 2 ** attempt);
+    }
+  }
+
+  return undefined;
+}
+
+/**
+ * Tries each chat model in order, with a short retry per model.
+ * Returns null if every model fails so the caller can use a fallback answer.
+ */
+async function generateAnswer(
+  question: string,
+  systemInstruction: string
+): Promise<string | null> {
+  for (const model of CHAT_MODELS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await genAI.models.generateContent({
+          model,
+          contents: question,
+          config: {
+            systemInstruction,
+            temperature: 0.3,
+            maxOutputTokens: 400,
+          },
+        });
+
+        const text = response.text?.trim();
+        if (text) return text;
+
+        // Empty response: try the next model
+        break;
+      } catch (error) {
+        const status = getStatus(error);
+
+        console.warn(
+          `Gemini request failed (${status}) on ${model}, attempt ${attempt + 1}`
+        );
+
+        // Not retryable (e.g. 404 wrong model name, 400): move to next model
+        if (!RETRYABLE_STATUSES.includes(status ?? 0)) break;
+
+        await sleep(500 * 2 ** attempt);
+      }
+    }
+  }
+
+  return null;
+}
 
 export default async function handler(
   req: VercelRequest,
@@ -65,16 +162,7 @@ export default async function handler(
     const question = message.trim();
 
     // 3. Generate question embedding
-    const embeddingResponse = await genAI.models.embedContent({
-      model: EMBEDDING_MODEL,
-      contents: question,
-      config: {
-        outputDimensionality: EMBEDDING_DIMENSIONS,
-      },
-    });
-
-    const queryEmbedding =
-      embeddingResponse.embeddings?.[0]?.values;
+    const queryEmbedding = await createQuestionEmbedding(question);
 
     if (
       !queryEmbedding ||
@@ -114,18 +202,8 @@ export default async function handler(
       });
     }
 
-    // 6. Generate response with automatic retries
-    let response;
-
-    const maxRetries = 2;
-
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      try {
-        response = await genAI.models.generateContent({
-          model: CHAT_MODEL,
-          contents: question,
-          config: {
-            systemInstruction: `
+    // 6. Generate response (with model fallback and retries)
+    const systemInstruction = `
 You are Lourd Zion, the AI portfolio assistant for Jobert Noyad.
 
 Your purpose is to answer questions about Jobert's:
@@ -149,49 +227,28 @@ Rules:
 <portfolio_context>
 ${context}
 </portfolio_context>
-            `,
-            temperature: 0.3,
-            maxOutputTokens: 400,
-          },
-        });
+    `;
 
-        break;
-      } catch (error) {
-        const status = (error as { status?: number }).status;
-        const retryable = [429, 500, 502, 503].includes(status ?? 0);
+    const answer = await generateAnswer(question, systemInstruction);
 
-        if (!retryable || attempt === maxRetries) {
-          throw error;
-        }
-
-        const delay = 1000 * Math.pow(2, attempt);
-
-        console.warn(
-          `Gemini request failed (${status}). Retrying in ${delay}ms...`
-        );
-
-        await new Promise(resolve => setTimeout(resolve, delay));
-      }
-    }
-
-    if (!response) {
-      throw new Error('Gemini did not return a response.');
-    }
-
-    // 7. Return generated answer
-    const answer = response.text?.trim();
-
+    // 7. Return the answer, or fall back to the stored portfolio data
     if (!answer) {
-      throw new Error('Gemini returned an empty response.');
+      return res.status(200).json({
+        success: true,
+        answer:
+          "My AI service is a bit busy right now, but here's what I found in Jobert's portfolio:\n\n" +
+          context.slice(0, 1200),
+      });
     }
 
     return res.status(200).json({
       success: true,
       answer,
     });
-
   } catch (error) {
-    console.error('Portfolio chatbot error:', error);
+    const e = error as { status?: number; message?: string };
+
+    console.error('Portfolio chatbot error:', e.status, e.message, error);
 
     return res.status(500).json({
       success: false,
