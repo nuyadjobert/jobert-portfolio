@@ -12,6 +12,8 @@ interface Entry {
   keywords: string[];
   answer: string;
   boost?: number; // extra points when any keyword matches (for very specific entries)
+  name?: string; // project name, used for "contribution" questions
+  contribution?: string; // Jobert's own contribution to this project (fill in!)
 }
 
 const knowledge: Entry[] = [
@@ -135,12 +137,11 @@ const knowledge: Entry[] = [
       'his role', 'role in', 'what did he do', 'responsibilities',
       'responsibility', 'part in',
     ],
-    // TODO: replace with Jobert's real contribution to each project.
     answer:
-      "Jobert worked on these projects:\n\n" +
-      "- Registrar Management System: built with Angular and Laravel\n" +
-      "- Minute Burger Inventory System: built with Angular and Laravel\n" +
-      "- TheoBroTect: a cacao disease detection project for farmers\n\n" +
+      "Jobert's role in each project:\n\n" +
+      "- TheoBroTect: front-end developer for both the mobile app and the web version\n" +
+      "- Registrar Management System: full-stack developer (Angular and Laravel)\n" +
+      "- Minute Burger Inventory System: full-stack developer (Angular and Laravel)\n\n" +
       "Ask me about any of them for more details.",
   },
   {
@@ -159,6 +160,9 @@ const knowledge: Entry[] = [
   },
   {
     id: 'theobrotect',
+    name: 'TheoBroTect',
+    contribution:
+      "In TheoBroTect, Jobert worked as the front-end developer, building the interfaces for both the mobile app and the web version.",
     keywords: ['theobrotect', 'theobortect', 'theobotect', 'theobrotec', 'cacao', 'cocoa', 'disease detection', 'cacao disease', 'farmers'],
     // TODO: add the technologies used, your role, and the project link
     answer:
@@ -166,6 +170,9 @@ const knowledge: Entry[] = [
   },
   {
     id: 'registrar',
+    name: 'the Registrar Management System',
+    contribution:
+      "In the Registrar Management System, Jobert worked as a full-stack developer. He handled both the front end (Angular) and the back end (Laravel).",
     keywords: [
       'registrar', 'registration', 'registration system', 'school registration',
       'enrollment', 'enrollment system', 'registrar management',
@@ -176,8 +183,12 @@ const knowledge: Entry[] = [
   },
   {
     id: 'inventory',
+    name: 'the Minute Burger Inventory System',
+    contribution:
+      "In the Minute Burger Inventory System, Jobert worked as a full-stack developer. He handled both the front end (Angular) and the back end (Laravel).",
     keywords: [
       'inventory', 'inventory system', 'minute burger inventory',
+      'minute burger project', 'minute burger projects', 'minute burger system',
       'cash count', 'head crew',
     ],
     // TODO: add the technologies used, your role, and the project link
@@ -243,7 +254,26 @@ function findAnswer(question: string): string {
     }
   }
 
-  return best ? best.answer : defaultAnswer;
+  if (!best) return defaultAnswer;
+
+  // "What was his contribution to X?" -> answer for the project(s) named
+  if (best.id === 'contribution') {
+    const namedProjects = knowledge.filter(
+      entry => entry.name && scoreEntry(padded, entry) > 0
+    );
+
+    if (namedProjects.length > 0) {
+      return namedProjects
+        .map(project =>
+          project.contribution
+            ? project.contribution
+            : `I don't have details about Jobert's specific role in ${project.name} yet. Here's what I can tell you: ${project.answer}`
+        )
+        .join('\n\n');
+    }
+  }
+
+  return best.answer;
 }
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
