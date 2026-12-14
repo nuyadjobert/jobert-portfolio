@@ -1,6 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-navbar',
@@ -11,6 +12,8 @@ import { RouterLink } from '@angular/router';
 export class NavbarComponent {
   open = false;
   scrolled = false;
+
+  constructor(public themeService: ThemeService) {}
 
   links = [
     { id: '01', label: 'About', target: 'about' },

@@ -4,15 +4,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        void: "#07080c",
-        panel: "#101218",
-        raised: "#161922",
-        line: "rgba(232, 220, 196, 0.12)",
-        cream: "#f3ead8",
-        mute: "#9a9184",
-        gold: "#d4b483",
-        flare: "#f0d4a4",
-        mist: "#8fb4c4",
+        void: "rgb(var(--color-void) / <alpha-value>)",
+        panel: "rgb(var(--color-panel) / <alpha-value>)",
+        raised: "rgb(var(--color-raised) / <alpha-value>)",
+        line: "var(--color-line)",
+        cream: "rgb(var(--color-cream) / <alpha-value>)",
+        mute: "rgb(var(--color-mute) / <alpha-value>)",
+        gold: "rgb(var(--color-gold) / <alpha-value>)",
+        flare: "rgb(var(--color-flare) / <alpha-value>)",
+        mist: "rgb(var(--color-mist) / <alpha-value>)",
       },
       fontFamily: {
         display: ["Syne", "sans-serif"],
@@ -23,8 +23,8 @@ module.exports = {
         mega: "0.18em",
       },
       boxShadow: {
-        glow: "0 0 80px rgba(212, 180, 131, 0.12)",
-        card: "0 24px 80px rgba(0, 0, 0, 0.45)",
+        glow: "0 0 80px rgba(var(--color-gold), 0.12)",
+        card: "var(--shadow-card)",
       },
     },
   },

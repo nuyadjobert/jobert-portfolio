@@ -3,18 +3,18 @@
 ========================= */
 
 :host {
-  --bg: #0a0a0a;
-  --card: #0b0b0b;
+  --bg: rgb(var(--color-void));
+  --card: rgb(var(--color-panel));
 
-  --text-primary: #f2e9d8;
-  --text-secondary: #a99f8e;
-  --text-muted: #666158;
+  --text-primary: rgb(var(--color-cream));
+  --text-secondary: rgb(var(--color-mute));
+  --text-muted: rgb(var(--color-mute));
 
-  --accent: #c9a86a;
-  --accent-light: #dbc28f;
+  --accent: rgb(var(--color-gold));
+  --accent-light: rgb(var(--color-flare));
 
-  --border: #1f1f1f;
-  --border-hover: #38342d;
+  --border: var(--color-line);
+  --border-hover: var(--color-line-strong);
 }
 
 
