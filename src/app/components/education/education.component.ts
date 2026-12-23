@@ -30,9 +30,11 @@ export class EducationComponent {
     return { title, issuer };
   });
 
-  readonly schools = EDUCATION;
+  readonly college = EDUCATION[0];
+  readonly earlier = EDUCATION.slice(1).reverse();
   readonly awardImage = AWARD_IMAGE;
   readonly certificateAlt = `Certificate of Recognition: ${ACHIEVEMENTS[0] ?? ''}`;
 
+  showCertificate = true;
   viewing = false;
 }

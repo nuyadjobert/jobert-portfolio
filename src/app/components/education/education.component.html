@@ -28,48 +28,67 @@
       }
     </ul>
 
-    <div class="lower">
-      @if (awards.length) {
-      <div class="column">
-        <h3 class="subheading">Recognition</h3>
+    <div class="block">
+      <h3 class="subheading">Education</h3>
 
-        <figure class="award card-frame reveal-up" appScrollReveal appSpotlight>
-          <button type="button" class="thumb" aria-haspopup="dialog" (click)="viewing = true">
-            <img [src]="awardImage" [alt]="certificateAlt" width="2048" height="1434" loading="lazy" />
-            <span class="thumb-hint">View certificate</span>
-          </button>
-          <figcaption class="p-5 sm:p-6">
-            @for (award of awards; track award.title) {
-            <p class="font-display text-xl sm:text-2xl font-bold text-cream text-balance">{{ award.title }}</p>
-            <p class="mt-1 text-sm text-mute">{{ award.issuer }}</p>
+      <div class="study card-frame reveal-up" appScrollReveal appSpotlight>
+        <div class="current">
+          <div>
+            <h4 class="font-display text-2xl sm:text-3xl font-bold text-cream text-balance">{{ college.school }}</h4>
+            <p class="mt-2 text-base text-cream/85">{{ college.credential }}</p>
+            @if (college.note) {
+            <p class="mt-1 text-sm text-mute">{{ college.note }}</p>
             }
-          </figcaption>
-        </figure>
-      </div>
-      }
+          </div>
+          <p class="years">{{ college.period }}</p>
+        </div>
 
-      <div class="column">
-        <h3 class="subheading">Education</h3>
-
-        <ol class="schools card-frame reveal-up" appScrollReveal>
-          @for (item of schools; track item.level) {
-          <li class="school">
-            <div class="school-top">
-              <p class="text-xs font-medium text-mute">{{ item.level }}</p>
-              <p class="font-mono text-xs text-gold">{{ item.period }}</p>
-            </div>
-            <h4 class="mt-1 font-display text-base sm:text-lg font-bold text-cream">{{ item.school }}</h4>
-            @if (item.credential) {
-            <p class="mt-1 text-sm text-cream/75">{{ item.credential }}</p>
-            }
-            @if (item.note) {
-            <p class="text-sm text-mute">{{ item.note }}</p>
-            }
+        <!-- Oldest first, so the line reads as the way to college. -->
+        <ol class="earlier" aria-label="Earlier schooling">
+          @for (item of earlier; track item.level) {
+          <li>
+            <p class="font-mono text-xs text-gold">{{ item.period }}</p>
+            <h4 class="mt-2 font-display text-base font-bold text-cream text-balance">{{ item.school }}</h4>
+            <p class="mt-1 text-sm text-mute">
+              {{ item.level }}@if (item.credential) {, {{ item.credential }}}
+            </p>
           </li>
           }
         </ol>
       </div>
     </div>
+
+    @if (awards.length) {
+    <div class="block">
+      <h3 class="subheading">Recognition</h3>
+
+      <div class="award card-frame reveal-up" appScrollReveal>
+        <div class="award-head">
+          <div>
+            @for (award of awards; track award.title) {
+            <p class="font-display text-xl sm:text-2xl font-bold text-cream text-balance">{{ award.title }}</p>
+            <p class="mt-1 text-sm text-mute">{{ award.issuer }}</p>
+            }
+          </div>
+          <button type="button" class="toggle" aria-controls="certificate-panel" [attr.aria-expanded]="showCertificate"
+            (click)="showCertificate = !showCertificate">
+            {{ showCertificate ? 'Hide certificate' : 'Show certificate' }}
+          </button>
+        </div>
+
+        <div id="certificate-panel" class="panel" [class.closed]="!showCertificate">
+          <div class="panel-clip">
+            <button type="button" class="thumb" aria-haspopup="dialog" (click)="viewing = true">
+              <span class="thumb-frame">
+                <img [src]="awardImage" [alt]="certificateAlt" width="2048" height="1434" loading="lazy" />
+                <span class="thumb-hint">View full size</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
   </div>
 
   @if (viewing) {

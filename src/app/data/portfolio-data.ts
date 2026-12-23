@@ -280,10 +280,7 @@ export const PROJECTS: Project[] = [
     category: 'Inventory & Cash Management System',
     year: '2026',
 
-    links: [
-      { label: 'Frontend Repository', url: 'https://github.com/nuyadjobert/Mb-frontend' },
-      { label: 'Backend Repository (Laravel)', url: 'https://github.com/nuyadjobert/Mb-backend' }
-    ],
+    repo: 'https://github.com/nuyadjobert/minute-burger-app',
 
     background:
       'Minute Burger stores handle daily inventory movement and cash transactions across multiple shifts. Monitoring these records manually makes it hard to keep inventory balances accurate, track sales, and verify cash collections. This system provides a centralized digital platform for recording and reviewing daily branch operations.',

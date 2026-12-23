@@ -106,48 +106,148 @@
   }
 }
 
-/* Certificate and schooling share a row and end on the same line. */
-.lower {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 3rem;
+.block {
   margin-top: 3rem;
 }
 
-.column {
+/* College leads; earlier schooling is a short timeline under it. */
+.study {
+  padding: 1.25rem;
+  border-color: var(--color-line-strong);
+}
+
+.current {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.award,
-.schools {
-  flex: 1;
+.years {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(var(--color-gold) / 0.5);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgb(var(--color-gold));
 }
 
-@media (min-width: 1024px) {
-  .lower {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-top: 3.5rem;
+.earlier {
+  display: grid;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--color-line);
+  padding-top: 1.5rem;
+}
+
+.earlier li {
+  position: relative;
+  padding: 0 0 1.5rem 1.75rem;
+}
+
+.earlier li:last-child {
+  padding-bottom: 0;
+}
+
+.earlier li::before,
+.earlier li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+}
+
+.earlier li::after {
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgb(var(--color-gold));
+  border-radius: 50%;
+}
+
+.earlier li:not(:last-child)::before {
+  top: 17px;
+  bottom: -1px;
+  left: 4px;
+  width: 2px;
+  background: var(--color-line-strong);
+}
+
+@media (min-width: 640px) {
+  .study {
+    padding: 2rem;
   }
 }
 
-.award {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
+@media (min-width: 768px) {
+  .earlier {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .earlier li {
+    padding: 1.75rem 1.5rem 0 0;
+  }
+
+  .earlier li::after {
+    top: 0;
+  }
+
+  .earlier li:not(:last-child)::before {
+    top: 4px;
+    bottom: auto;
+    left: 14px;
+    right: 4px;
+    width: auto;
+    height: 2px;
+  }
 }
 
-/* The mat around the certificate takes up any spare height. */
-.thumb {
+.award-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.toggle {
   position: relative;
   z-index: 1;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--color-cream));
+}
+
+.toggle:hover {
+  border-color: rgb(var(--color-gold));
+}
+
+/* The row animates between full height and nothing. */
+.panel {
   display: grid;
-  flex: 1;
+  grid-template-rows: 1fr;
+}
+
+.panel-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel.closed {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.thumb {
+  display: grid;
+  width: 100%;
   place-items: center;
   padding: 0.75rem;
-  border-bottom: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-line);
   background: rgb(var(--color-raised) / 0.6);
   cursor: zoom-in;
 }
@@ -156,10 +256,16 @@
   outline-offset: -4px;
 }
 
-.thumb img {
+.thumb-frame {
+  position: relative;
   display: block;
   width: 100%;
   max-width: 44rem;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
   height: auto;
   border-radius: 0.75rem;
   box-shadow: var(--shadow-card);
@@ -167,9 +273,9 @@
 
 .thumb-hint {
   position: absolute;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  padding: 0.55rem 1rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.5rem 0.9rem;
   border-radius: 999px;
   background: rgb(7 8 12 / 0.86);
   color: #f3ead8;
@@ -178,77 +284,17 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .thumb img {
-    transition: scale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .thumb:hover img,
-  .thumb:focus-visible img {
-    scale: 1.015;
+  .panel {
+    transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s;
   }
 }
 
 @media (min-width: 640px) {
-  .thumb {
-    padding: 1.25rem;
+  .award-head {
+    padding: 1.5rem 2rem;
   }
-}
 
-/* Schooling is a sequence, so it keeps a timeline rail. */
-.schools {
-  display: flex;
-  flex-direction: column;
-  padding: 0.5rem 1.25rem;
-}
-
-.school {
-  position: relative;
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
-  justify-content: center;
-  padding: 1rem 0 1rem 1.75rem;
-}
-
-.school::before,
-.school::after {
-  content: "";
-  position: absolute;
-  left: 0;
-}
-
-.school::before {
-  top: 0;
-  bottom: 0;
-  left: 4px;
-  width: 2px;
-  background: var(--color-line-strong);
-}
-
-.school:first-child::before {
-  top: 50%;
-}
-
-.school:last-child::before {
-  bottom: 50%;
-}
-
-.school::after {
-  top: calc(50% - 5px);
-  width: 10px;
-  height: 10px;
-  border: 2px solid rgb(var(--color-gold));
-  border-radius: 50%;
-  background: rgb(var(--color-void));
-}
-
-.school:first-child::after {
-  background: rgb(var(--color-gold));
-}
-
-.school-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
+  .thumb {
+    padding: 2rem;
+  }
 }
