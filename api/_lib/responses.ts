@@ -99,7 +99,7 @@ export const RESPONSES: Response[] = [
   {
     boost: 6,
     keywords: ['theobrotect', 'theobortect', 'cacao', 'cocoa', 'disease detection'],
-    answer: 'TheobroTect detects cacao plant diseases from photos, on web and Android. Jobert was a full-stack developer on the team.',
+    answer: 'TheobroTect detects cacao plant diseases from photos, on web and Android. Jobert was a front-end developer on the team.',
   },
   {
     boost: 6,

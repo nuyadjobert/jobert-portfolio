@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
     description:
       'Image detector that helps identify cacao plant diseases from photos — built so farmers and researchers can get a faster first read in the field.',
 
-    role: 'Full-Stack Developer · Team project',
+    role: 'Front-End Developer · Team project',
     category: 'Web & Mobile Application',
     year: '2025',
 
@@ -403,7 +403,7 @@ export const PROJECTS: Project[] = [
 export const EXPERIENCE: ExperienceItem[] = [
   {
     org: 'TheobroTect · Team project',
-    role: 'Full-Stack Developer',
+    role: 'Front-End Developer',
     period: '2025',
     bullets: [
       'Built the Flutter front end for an image-based cacao disease detector used by the team.',
