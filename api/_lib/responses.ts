@@ -49,7 +49,7 @@ export const RESPONSES: Response[] = [
       "Jobert's tech stack:\n\n" +
       '- Languages: TypeScript, JavaScript, HTML, CSS, Dart, Kotlin, Java, Rust, PHP\n' +
       '- Front end: Angular, React, Flutter, Tailwind CSS, Bootstrap\n' +
-      '- Back end: Laravel, REST API, MySQL, MVC architecture\n' +
+      '- Back end: Laravel, REST API, MySQL, PostgreSQL, MVC architecture\n' +
       '- Tools: VS Code, Android Studio, GitHub, Figma',
   },
   {
@@ -70,7 +70,12 @@ export const RESPONSES: Response[] = [
   {
     boost: 2,
     keywords: ['laravel', 'php'],
-    answer: 'Yes, Jobert uses Laravel and PHP. Laravel is part of the Minute Burger Management System, and the Registrar Information System has a PHP back end.',
+    answer: 'Yes, Jobert uses Laravel and PHP. Laravel is part of the Minute Burger Management System, and the Registrar Information System has a Laravel back end deployed on Railway.',
+  },
+  {
+    boost: 2,
+    keywords: ['postgresql', 'postgres', 'postgre', 'mysql', 'database', 'databases'],
+    answer: 'Jobert works with MySQL and PostgreSQL databases.',
   },
   {
     boost: 2,
@@ -99,7 +104,7 @@ export const RESPONSES: Response[] = [
   {
     boost: 6,
     keywords: ['registrar', 'enrollment', 'registration'],
-    answer: 'The Registrar Information System keeps student records, enrollment, grades and document requests in one place. Jobert was the full-stack developer.',
+    answer: 'The Registrar Information System keeps student records, enrollment, grades and document requests in one place. Jobert was the full-stack developer, with an Angular front end and a Laravel back end deployed on Railway.',
   },
   {
     boost: 6,

@@ -57,6 +57,7 @@ export const SKILLS = {
     'Laravel',
     'REST API',
     'MySQL',
+    'PostgreSQL',
     'MVC Architecture',
   ],
 
@@ -78,7 +79,7 @@ export const PROJECTS: Project[] = [
 
     role: 'Full-Stack Developer · Team project',
     category: 'Web & Mobile Application',
-    year: '2026',
+    year: '2025',
 
     link: 'https://theobrotect.vercel.app',
     apk: 'https://github.com/nuyadjobert/TheobroTect/releases/download/v1.0.4/TheobroTect-v1.0.4.apk',
@@ -179,11 +180,11 @@ export const PROJECTS: Project[] = [
 
     role: 'Full-Stack Developer',
     category: 'Web Application',
-    year: '2026',
+    year: '2025',
 
     links: [
       { label: 'Frontend Repository', url: 'https://github.com/nuyadjobert/registrar-frontend' },
-      { label: 'Backend Repository (PHP)', url: 'https://github.com/nuyadjobert/Registrar_module1' }
+      { label: 'Backend Repository (Laravel)', url: 'https://github.com/nuyadjobert/Registrar_module1' }
     ],
 
     background:
@@ -249,7 +250,7 @@ export const PROJECTS: Project[] = [
     ],
 
     architecture:
-      'The system follows a client-server design. An Angular single-page application provides the user interface and communicates with a PHP backend over HTTP. The backend handles authentication, validation, and business logic, and stores data in a MySQL database.',
+      'The system follows a client-server design. An Angular single-page application provides the user interface and communicates with a Laravel (PHP) backend, deployed on Railway, over HTTP. The backend handles authentication, validation, and business logic, and stores data in a MySQL database.',
 
     contributions: [
       'Designed and built the user interface, including the dashboard and record management screens.',
@@ -262,6 +263,7 @@ export const PROJECTS: Project[] = [
     tech: [
       { name: 'Angular', icon: 'devicon-angular-plain colored' },
       { name: 'TypeScript', icon: 'devicon-typescript-plain colored' },
+      { name: 'Laravel', icon: 'devicon-laravel-original colored' },
       { name: 'PHP', icon: 'devicon-php-plain colored' },
       { name: 'MySQL', icon: 'devicon-mysql-original colored' }
     ],
@@ -402,7 +404,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     org: 'TheobroTect · Team project',
     role: 'Full-Stack Developer',
-    period: '2026',
+    period: '2025',
     bullets: [
       'Built the Flutter front end for an image-based cacao disease detector used by the team.',
       'Translated detection results into screens that are readable in the field, not just in a lab demo.',
@@ -412,10 +414,10 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     org: 'Registrar Module · Web project',
     role: 'Full-Stack / Module Developer',
-    period: '2026',
+    period: '2025',
     bullets: [
       'Implemented the registrar front-end for campus record workflows.',
-      'Delivered the companion PHP registrar module that powers the server-side process.',
+      'Delivered the companion Laravel (PHP) back end, deployed on Railway, that powers the server-side process.',
     ],
   },
     {

@@ -20,7 +20,8 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   readonly roles = [
     'Full-Stack Developer',
-    'Web App Developer',
+    'Web Developer',
+    'App Developer',
     'UI/UX Designer',
   ];
 
