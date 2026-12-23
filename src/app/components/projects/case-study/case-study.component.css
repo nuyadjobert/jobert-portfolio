@@ -1,0 +1,260 @@
+.sheet {
+  width: min(72rem, calc(100% - 1rem));
+  max-width: none;
+  height: 92vh;
+  height: 92dvh;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: rgb(var(--color-cream));
+  background: rgb(var(--color-void));
+  border: 1px solid rgb(var(--color-gold) / 0.25);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.sheet[open] {
+  display: flex;
+  animation: sheet-in var(--dur-med) var(--ease-out) both;
+}
+
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  animation: fade-in 0.35s ease both;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: linear-gradient(180deg, rgb(var(--color-panel)), rgb(var(--color-void)));
+}
+
+.scroller {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-gold) / 0.35) transparent;
+}
+
+.pad {
+  padding-inline: clamp(1.1rem, 4vw, 2.75rem);
+}
+
+.hero {
+  background:
+    radial-gradient(600px 220px at 15% 0%, rgb(var(--color-gold) / 0.18), transparent 70%),
+    linear-gradient(180deg, var(--color-surface), transparent);
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+/* Key facts */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+dt {
+  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
+  color: rgb(var(--color-mute));
+}
+
+.link {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+/* Sticky section nav */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-inline: clamp(0.35rem, 3vw, 2rem);
+  background: rgb(var(--color-panel));
+  border-block: 1px solid var(--color-line);
+}
+
+.tabs button {
+  flex: none;
+  padding: 0.85rem 0.75rem;
+  font-size: 0.9rem;
+  color: rgb(var(--color-mute));
+  border-bottom: 2px solid transparent;
+}
+
+.tabs button:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabs button:hover,
+.tabs button[aria-current] {
+  color: rgb(var(--color-cream));
+}
+
+.tabs button[aria-current] {
+  border-bottom-color: rgb(var(--color-gold));
+}
+
+/* Phones: all four tabs fit beside the close button. */
+@media (max-width: 479px) {
+  .tabs {
+    padding-right: 3.5rem;
+  }
+
+  .tabs button {
+    flex: 1 0 auto;
+    padding-inline: 0.25rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Sections */
+.block {
+  display: block;
+  padding-block: 2rem;
+}
+
+.block + .block {
+  border-top: 1px solid var(--color-line);
+}
+
+.heading {
+  margin-bottom: 1.25rem;
+  font-family: "Syne", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+h4 {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.sub {
+  margin-bottom: 0.75rem;
+  color: rgb(var(--color-gold));
+}
+
+.pair,
+.features {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.box {
+  padding: 1rem 1.15rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+}
+
+.box p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgb(var(--color-mute));
+}
+
+.solved {
+  border-color: rgb(var(--color-gold) / 0.4);
+  background: rgb(var(--color-gold) / 0.07);
+}
+
+.checks {
+  display: grid;
+  gap: 0.6rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  line-height: 1.55;
+}
+
+.checks li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.checks li::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: 0.3rem;
+  width: 0.35rem;
+  height: 0.7rem;
+  border: solid rgb(var(--color-gold));
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  max-height: 28rem;
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  color: rgb(var(--color-gold));
+  background: rgb(var(--color-void) / 0.8);
+  border: 1px solid var(--color-line-strong);
+  backdrop-filter: blur(8px);
+  transition: rotate var(--dur-med) var(--ease-spring), border-color var(--dur-fast);
+}
+
+.close:hover {
+  rotate: 90deg;
+  border-color: rgb(var(--color-gold));
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open],
+  .sheet::backdrop {
+    animation: none;
+  }
+}

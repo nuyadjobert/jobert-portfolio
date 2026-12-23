@@ -1,0 +1,200 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.deck {
+  --slide: 16rem;
+  position: relative;
+  container-type: inline-size;
+}
+
+.deck.phone {
+  --slide: 210px;
+}
+
+@supports (width: 1cqi) {
+  .deck:not(.phone) {
+    --slide: min(84cqi, 820px);
+  }
+}
+
+/* Side padding centres every slide, including the first and last. */
+.track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem calc(50% - var(--slide) / 2) 1rem;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 var(--slide);
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: center;
+  background: rgb(var(--color-panel));
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.phone .slide {
+  border: 5px solid rgb(var(--color-raised));
+  border-radius: 1.75rem;
+}
+
+/* Fixed frame ratios: replacement images never change the layout. */
+.frame {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.phone .frame {
+  aspect-ratio: 9 / 19;
+}
+
+/* Web shots are shown whole; phone shots fill their tall frame. */
+.deck:not(.phone) .frame {
+  aspect-ratio: 2 / 1;
+}
+
+.deck:not(.phone) .frame img {
+  object-fit: contain;
+}
+
+.frame:focus-visible {
+  outline-offset: -3px;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  user-select: none;
+}
+
+.browser-bar {
+  display: flex;
+  gap: 6px;
+  padding: 0.55rem 0.8rem;
+  background: rgb(var(--color-raised));
+  border-bottom: 1px solid var(--color-line);
+}
+
+.browser-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--color-mute));
+  opacity: 0.35;
+}
+
+.browser-bar span:first-child {
+  background: rgb(var(--color-gold));
+  opacity: 1;
+}
+
+.arrow {
+  position: absolute;
+  top: 45%;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: rgb(var(--color-gold));
+  background: rgb(var(--color-void) / 0.85);
+  border: 1px solid rgb(var(--color-gold) / 0.35);
+  backdrop-filter: blur(6px);
+  transition: opacity var(--dur-fast), background-color var(--dur-fast);
+}
+
+.prev {
+  left: 0.5rem;
+}
+
+.next {
+  right: 0.5rem;
+}
+
+.arrow:hover:not(:disabled) {
+  background: rgb(var(--color-gold) / 0.2);
+}
+
+.arrow:disabled {
+  opacity: 0.3;
+}
+
+/* Touch screens just swipe. */
+@media (hover: none) {
+  .arrow {
+    display: none;
+  }
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 3px;
+}
+
+.dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--color-cream) / 0.25);
+  transition: width var(--dur-med) var(--ease-spring), background-color var(--dur-fast);
+}
+
+.dot.current::before {
+  width: 22px;
+  background: rgb(var(--color-gold));
+}
+
+/* The centred slide comes forward; neighbours sit back. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .slide {
+      animation: focus-slide linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes focus-slide {
+  0%,
+  100% {
+    opacity: 0.45;
+    scale: 0.9;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}

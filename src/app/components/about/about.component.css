@@ -1,0 +1,136 @@
+:host {
+  display: block;
+  --dur-slow: 0.5s;
+}
+
+.subtitle {
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- how I work: one framed strip, hairlines between stages ---------- */
+
+.process {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-line);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem 1rem;
+  background: rgb(var(--color-panel));
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink {
+  stroke: rgb(var(--color-mute));
+}
+
+.accent {
+  stroke: rgb(var(--color-gold));
+}
+
+.sketch {
+  stroke-dasharray: 5 5;
+}
+
+.block {
+  fill: rgb(var(--color-mute) / 0.28);
+}
+
+.solid {
+  fill: rgb(var(--color-gold));
+}
+
+.soft {
+  fill: rgb(var(--color-gold) / 0.35);
+}
+
+.tick {
+  stroke: rgb(var(--color-void));
+  stroke-width: 3;
+}
+
+@media (min-width: 640px) {
+  .process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 1.5rem;
+  }
+
+  .art {
+    max-width: 13rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .process {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- journey: a plain timeline, down on phones, across from tablets ---------- */
+
+.journey {
+  display: grid;
+}
+
+.milestone {
+  position: relative;
+  padding: 0 0 1.75rem 1.5rem;
+  border-left: 1px solid var(--color-line-strong);
+}
+
+.milestone:last-child {
+  padding-bottom: 0;
+}
+
+.milestone::before {
+  content: "";
+  position: absolute;
+  left: -0.4rem;
+  top: 0.45rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--color-gold));
+  background: rgb(var(--color-void));
+}
+
+@media (min-width: 768px) {
+  .journey {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .milestone,
+  .milestone:last-child {
+    padding: 1.5rem 2rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .milestone::before {
+    left: 0;
+    top: -0.4rem;
+  }
+}

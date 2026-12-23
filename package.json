@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "node scripts/dev.mjs",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development"
+    "watch": "ng build --watch --configuration development",
+    "test": "tsc -p tsconfig.api.json && node --test tests/chat.test.mjs"
   },
   "private": true,
   "dependencies": {
@@ -18,9 +19,6 @@
     "@angular/platform-browser": "^17.3.0",
     "@angular/platform-browser-dynamic": "^17.3.0",
     "@angular/router": "^17.3.0",
-    "@google/genai": "^3.6.1",
-    "@supabase/supabase-js": "^2.119.2",
-    "openai": "^7.65.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.0"

@@ -1,12 +1,9 @@
 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Component, OnInit, OnDestroy } from '@angular/core';
-
-interface ChatMessage {
-  role: 'user' | 'assistant';
-  content: string;
-}
+import { Component, ElementRef, OnInit, OnDestroy, ViewChild, HostListener, inject } from '@angular/core';
+import { ChatMessage, MAX_MESSAGE_LENGTH, SEND_COOLDOWN_MS } from '../../models/chat.model';
+import { ChatService } from '../../services/chat.service';
 
 @Component({
   selector: 'app-chatbot',
@@ -17,8 +14,14 @@ interface ChatMessage {
 })
 export class ChatbotComponent implements OnInit, OnDestroy {
 
+  private readonly chat = inject(ChatService);
+  readonly maxLength = MAX_MESSAGE_LENGTH;
+
+  @ViewChild('body') private body?: ElementRef<HTMLElement>;
+
   isOpen = false;
   isLoading = false;
+  coolingDown = false;
   userInput = '';
 
   // Lourd Zion Speech Bubble
@@ -36,7 +39,7 @@ export class ChatbotComponent implements OnInit, OnDestroy {
   messages: ChatMessage[] = [
     {
       role: 'assistant',
-      content: "Hi! I'm Lourd Zion, Jobert's AI assistant. I can help you explore his background, technical skills, projects, and experience. What would you like to know?"
+      content: "Hi! I'm Lourd Zion, Jobert's portfolio assistant. I can help you explore his background, technical skills, projects, and experience. What would you like to know?"
     }
   ];
 
@@ -57,7 +60,7 @@ export class ChatbotComponent implements OnInit, OnDestroy {
         this.currentGreeting =
           (this.currentGreeting + 1) % this.greetings.length;
 
-        this.showGreeting = true;
+        this.showGreeting = window.scrollY < 200;
       }
     }, 4000);
   }
@@ -66,6 +69,12 @@ export class ChatbotComponent implements OnInit, OnDestroy {
     if (this.greetingInterval) {
       clearInterval(this.greetingInterval);
     }
+  }
+
+  // The bubble is a first-screen hint; further down it would cover content.
+  @HostListener('window:scroll')
+  onScroll(): void {
+    this.showGreeting = window.scrollY < 200;
   }
 
   // Open and Close Chat
@@ -83,11 +92,11 @@ export class ChatbotComponent implements OnInit, OnDestroy {
     void this.sendMessage();
   }
 
-  // Send Message to AI
+  // Send Message
   async sendMessage(): Promise<void> {
     const question = this.userInput.trim();
 
-    if (!question || this.isLoading) {
+    if (!question || this.isLoading || this.coolingDown) {
       return;
     }
 
@@ -98,37 +107,22 @@ export class ChatbotComponent implements OnInit, OnDestroy {
 
     this.userInput = '';
     this.isLoading = true;
+    this.scrollToLatest();
 
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ message: question })
-      });
+    this.coolingDown = true;
+    setTimeout(() => (this.coolingDown = false), SEND_COOLDOWN_MS);
 
-      const data = await response.json();
+    this.messages.push(await this.chat.reply(question));
+    this.isLoading = false;
+    this.scrollToLatest();
+  }
 
-      if (!response.ok) {
-        throw new Error(data.message || 'Unable to get a response.');
-      }
-
-      this.messages.push({
-        role: 'assistant',
-        content: data.answer || 'Sorry, I could not generate a response.'
-      });
-
-    } catch (error) {
-      console.error('Chatbot error:', error);
-
-      this.messages.push({
-        role: 'assistant',
-        content: 'Sorry, I could not connect to the AI assistant. Please try again later.'
-      });
-
-    } finally {
-      this.isLoading = false;
-    }
+  private scrollToLatest(): void {
+    // Wait for the new bubble to render.
+    setTimeout(() => {
+      const element = this.body?.nativeElement;
+      const bubbles = element?.querySelectorAll('.message-row');
+      bubbles?.[bubbles.length - 1]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
   }
 }

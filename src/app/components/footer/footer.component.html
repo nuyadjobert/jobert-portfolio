@@ -1,35 +1,21 @@
-<footer class="px-5 sm:px-8 pb-10 pt-16">
-  <div class="max-w-6xl mx-auto">
-
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-8 pb-8 border-b border-line">
-
-      <div>
-        <a href="javascript:void(0)" (click)="scrollToTop()" class="font-display font-bold text-cream text-lg">
-          NOYAD JOBERT<span class="text-gold">.</span>
+<footer class="pt-12 pb-32 sm:pb-10">
+  <div class="section-shell px-5 sm:px-8 lg:px-12">
+    <div class="flex justify-center pb-8 border-b border-line">
+      <div class="flex flex-wrap items-center gap-3">
+        @for (social of socials; track social.label) {
+        <a [href]="social.url" [attr.target]="social.external ? '_blank' : null" rel="noopener" class="social" [attr.aria-label]="social.label"
+          [attr.title]="social.label" appMagnetic>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path [attr.d]="social.path" />
+          </svg>
         </a>
-        <p class="text-mute text-sm mt-2 max-w-xs">
-          {{ profile.tagline }}
-        </p>
+        }
       </div>
-
-      <div class="flex items-center gap-5">
-        <a [href]="profile.github" target="_blank" rel="noopener" class="text-mute hover:text-gold transition-colors">
-          <i class="devicon-github-original text-xl"></i>
-        </a>
-        <a [href]="profile.facebook" target="_blank" rel="noopener" class="text-mute hover:text-gold transition-colors">
-          <i class="fa-brands fa-facebook text-xl"></i>
-        </a>
-        <a [href]="'mailto:' + profile.email" class="text-mute hover:text-gold transition-colors text-sm font-mono">
-          {{ profile.email }}
-        </a>
-      </div>
-
     </div>
 
-    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 text-xs text-mute font-mono">
+    <div class="flex flex-col sm:flex-row items-center justify-center text-center gap-x-6 gap-y-2 pt-6 text-xs text-mute font-mono">
       <span>© {{ year }} {{ profile.name }}</span>
-      <span>Angular · TypeScript · Tailwind</span>
+      <span>Built with Angular, TypeScript and Tailwind</span>
     </div>
-
   </div>
 </footer>

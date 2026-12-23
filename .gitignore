@@ -8,3 +8,6 @@
 .env
 .env.*
 !.env.example
+# Compiled test output
+/.test-out
+/.dev-api

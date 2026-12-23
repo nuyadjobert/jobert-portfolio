@@ -45,3 +45,10 @@ Fonts: **Space Grotesk** (headings), **Inter** (body), **JetBrains Mono** (tags/
 npm run build
 ```
 Output goes to `dist/portfolio` — deploy that folder to Vercel, Netlify, GitHub Pages, or Firebase Hosting.
+
+## Docs, chatbot and tests
+
+- Plan and checklist: `docs/plan.md`, `docs/todo.md`
+- Feature notes (read before starting new work): `docs/features/`
+- The chatbot answers from the list in `api/_lib/responses.ts`; `npm start` runs it locally
+- `npm test` runs the chatbot API tests

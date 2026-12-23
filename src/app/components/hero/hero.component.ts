@@ -1,156 +1,90 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PROFILE } from '../../data/portfolio-data';
+import { ACHIEVEMENTS, PROFILE, PROJECTS } from '../../data/portfolio-data';
+import { MagneticDirective } from '../../shared/directives/magnetic.directive';
+
+const TYPE_MS = 70;
+const DELETE_MS = 45;
+const HOLD_MS = 2000;
+const NEXT_MS = 500;
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MagneticDirective],
   templateUrl: './hero.component.html',
-  styleUrl: './hero.component.css'
+  styleUrl: './hero.component.css',
 })
 export class HeroComponent implements OnInit, OnDestroy {
+  readonly profile = PROFILE;
 
-  profile = PROFILE;
-
-  // =========================
-  // ROLES
-  // =========================
-
-  roles = [
-    'FRONT-END DEVELOPER',
-    'FULL-STACK DEVELOPER',
-    'APP DEVELOPER',
-    'UI/UX DESIGNER'
+  readonly roles = [
+    'Full-Stack Developer',
+    'Web App Developer',
+    'UI/UX Designer',
   ];
+
+  readonly stack = [
+    { name: 'Angular', icon: 'devicon-angular-plain' },
+    { name: 'React', icon: 'devicon-react-original colored' },
+    { name: 'Laravel', icon: 'devicon-laravel-original colored' },
+    { name: 'Rust', icon: 'devicon-rust-original' },
+    { name: 'Flutter', icon: 'devicon-flutter-plain colored' },
+  ];
+
+  /** Quick facts, all read from the portfolio data so they stay true. */
+  readonly facts = [
+    { value: `${PROJECTS.length}`, label: 'Featured projects' },
+    { value: 'Web + Mobile', label: 'Apps I design and build' },
+    // achievement reads like "Title — School, Month Day, Year"
+    { value: ACHIEVEMENTS[0].match(/\d{4}$/)?.[0] ?? '', label: ACHIEVEMENTS[0].split(' — ')[0] },
+  ];
+
+  /** Headline split into letters; `order` drives the stagger across both lines. */
+  readonly titleLines = this.splitLines(['app/web', 'Developer']);
 
   currentRole = '';
 
   private roleIndex = 0;
-
-
-  // =========================
-  // TIMER
-  // =========================
-
-  private typingInterval?: ReturnType<typeof setInterval>;
-  private deletingInterval?: ReturnType<typeof setInterval>;
-  private cycleTimeout?: ReturnType<typeof setTimeout>;
-
-
-  // =========================
-  // START
-  // =========================
+  private deleting = false;
+  private timer?: ReturnType<typeof setTimeout>;
 
   ngOnInit(): void {
-    if (typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.currentRole = this.roles[0];
       return;
     }
-
-    this.startTypingRole();
+    this.tick();
   }
-
-
-  // =========================
-  // DESTROY
-  // =========================
 
   ngOnDestroy(): void {
-    this.clearTimers();
+    clearTimeout(this.timer);
   }
 
-
-  // =========================
-  // TYPE ROLE
-  // =========================
-
-  private startTypingRole(): void {
-
-    this.clearTimers();
-
-    this.currentRole = '';
-
+  /** One typewriter step: add or remove a letter, then schedule the next. */
+  private tick(): void {
     const role = this.roles[this.roleIndex];
+    this.currentRole = role.slice(0, this.currentRole.length + (this.deleting ? -1 : 1));
 
-    let index = 0;
+    let delay = this.deleting ? DELETE_MS : TYPE_MS;
 
-    this.typingInterval = setInterval(() => {
-
-      if (index < role.length) {
-
-        this.currentRole += role[index];
-        index++;
-
-      } else {
-
-        clearInterval(this.typingInterval);
-
-        // Pause before deleting
-        this.cycleTimeout = setTimeout(() => {
-          this.startDeletingRole();
-        }, 2000);
-      }
-
-    }, 70);
-  }
-
-
-  // =========================
-  // DELETE ROLE
-  // =========================
-
-  private startDeletingRole(): void {
-
-    this.clearIntervals();
-
-    this.deletingInterval = setInterval(() => {
-
-      if (this.currentRole.length > 0) {
-
-        this.currentRole = this.currentRole.slice(0, -1);
-
-      } else {
-
-        clearInterval(this.deletingInterval);
-
-        // Move to next role
-        this.roleIndex =
-          (this.roleIndex + 1) % this.roles.length;
-
-        // Small pause before typing again
-        this.cycleTimeout = setTimeout(() => {
-          this.startTypingRole();
-        }, 500);
-      }
-
-    }, 45);
-  }
-
-
-  // =========================
-  // CLEANUP
-  // =========================
-
-  private clearIntervals(): void {
-
-    if (this.typingInterval) {
-      clearInterval(this.typingInterval);
+    if (!this.deleting && this.currentRole === role) {
+      this.deleting = true;
+      delay = HOLD_MS;
+    } else if (this.deleting && !this.currentRole) {
+      this.deleting = false;
+      this.roleIndex = (this.roleIndex + 1) % this.roles.length;
+      delay = NEXT_MS;
     }
 
-    if (this.deletingInterval) {
-      clearInterval(this.deletingInterval);
-    }
+    this.timer = setTimeout(() => this.tick(), delay);
   }
 
-
-  private clearTimers(): void {
-
-    this.clearIntervals();
-
-    if (this.cycleTimeout) {
-      clearTimeout(this.cycleTimeout);
-    }
+  private splitLines(lines: string[]) {
+    let order = 0;
+    return lines.map((text) => ({
+      text,
+      chars: Array.from(text, (char) => ({ char, order: order++ })),
+    }));
   }
 }

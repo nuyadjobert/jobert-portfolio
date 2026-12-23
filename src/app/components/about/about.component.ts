@@ -1,14 +1,16 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { JOURNEY } from '../../data/portfolio-data';
-import { ScrollRevealDirective } from '../directives/scroll-reveal.directive';
+import { HOW_I_WORK, JOURNEY } from '../../data/portfolio-data';
+import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
+import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule, ScrollRevealDirective],
+  imports: [SectionHeadingComponent, ScrollRevealDirective],
   templateUrl: './about.component.html',
+  styleUrls: ['../../shared/styles/reveal-up.css', './about.component.css'],
 })
 export class AboutComponent {
-  journey = JOURNEY;
+  readonly journey = JOURNEY;
+  readonly process = HOW_I_WORK;
 }

@@ -1,65 +1,87 @@
-<section id="about" class="px-5 sm:px-8 py-24 sm:py-32">
-  <div class="max-w-6xl mx-auto">
+<section id="about" class="py-20 sm:py-24 lg:py-28">
+  <div class="section-shell px-5 sm:px-8 lg:px-12">
+    <app-section-heading index="01" label="Journey"></app-section-heading>
 
-    <!-- Section heading -->
-    <div class="flex items-center gap-4 mb-14 scroll-reveal-left" appScrollReveal>
-      <span class="section-kicker">
-        01 — Journey
-      </span>
-
-      <div class="gold-rule flex-1"></div>
+    <div class="reveal-up mb-10 lg:mb-12" appScrollReveal>
+      <h2 class="section-title text-cream">
+        <span class="block">From sketch to screen,</span>
+        <span class="block text-gold">I build what’s in between.</span>
+      </h2>
+      <p class="mt-5 max-w-[62ch] text-base sm:text-lg leading-relaxed text-cream/75">
+        A path that grew from building interfaces into full-stack work: shaping the logic behind them
+        and the data that holds it all together.
+      </p>
     </div>
 
+    <h3 class="subtitle font-display font-bold text-cream">How I work</h3>
 
-    <div class="grid lg:grid-cols-12 gap-12 items-start">
+    <!-- One screen, drawn at each stage: notes, wireframe, wired up, finished. -->
+    <ol class="process">
+      @for (step of process; track step.title; let i = $index) {
+      <li class="stage reveal-up" [style.--delay.s]="i * 0.07" appScrollReveal>
+        <svg class="art" viewBox="0 0 160 104" aria-hidden="true">
+          @switch (i) {
+          @case (0) {
+          <circle class="ink" cx="38" cy="46" r="13" />
+          <path class="ink" d="M16 90c0-32 44-32 44 0" />
+          <path class="accent" d="M72 16h72v40H98l-14 12V56H72z" />
+          <path class="accent" d="M84 30h48M84 42h30" />
+          }
+          @case (1) {
+          <g class="ink sketch">
+            <rect x="12" y="10" width="136" height="84" rx="8" />
+            <path d="M12 28h136" />
+            <rect x="22" y="38" width="32" height="46" rx="3" />
+            <rect x="64" y="38" width="74" height="20" rx="3" />
+            <rect x="64" y="66" width="74" height="18" rx="3" />
+          </g>
+          <path class="accent" d="M64 38l74 20M138 38L64 58" />
+          }
+          @case (2) {
+          <rect class="ink" x="12" y="10" width="102" height="72" rx="8" />
+          <path class="ink" d="M12 26h102" />
+          <rect class="block" x="21" y="35" width="24" height="38" rx="3" />
+          <rect class="block" x="53" y="35" width="52" height="16" rx="3" />
+          <rect class="block" x="53" y="58" width="52" height="15" rx="3" />
+          <path class="accent sketch" d="M114 46h19v18" />
+          <g class="accent">
+            <ellipse cx="133" cy="71" rx="17" ry="6" />
+            <path d="M116 71v19c0 8 34 8 34 0V71M116 81c0 8 34 8 34 0" />
+          </g>
+          }
+          @case (3) {
+          <rect class="accent" x="12" y="10" width="136" height="84" rx="8" />
+          <path class="accent" d="M12 28h136" />
+          <circle class="solid" cx="22" cy="19" r="2.5" />
+          <circle class="solid" cx="31" cy="19" r="2.5" />
+          <rect class="solid soft" x="22" y="38" width="32" height="46" rx="3" />
+          <rect class="solid" x="64" y="38" width="74" height="20" rx="3" />
+          <rect class="solid soft" x="64" y="66" width="42" height="18" rx="3" />
+          <circle class="solid" cx="128" cy="75" r="13" />
+          <path class="tick" d="M121 75l5 5 9-10" />
+          }
+          }
+        </svg>
 
-      <!-- LEFT SIDE -->
-      <div class="lg:col-span-5 scroll-reveal-left" appScrollReveal>
+        <div class="stage-copy">
+          <h4 class="font-display text-lg font-bold text-cream">
+            <span class="mr-2 text-gold">{{ i + 1 }}</span>{{ step.title }}
+          </h4>
+          <p class="mt-1.5 text-sm sm:text-base leading-relaxed text-mute">{{ step.text }}</p>
+        </div>
+      </li>
+      }
+    </ol>
 
-        <h2 class="font-display text-4xl sm:text-5xl font-bold leading-tight mb-6">
-          From sketch to screen — <br />
+    <h3 class="subtitle mt-14 lg:mt-16 font-display font-bold text-cream">How I got here</h3>
 
-          <span class="text-gold">
-            I build the interfaces in between. </span>
-        </h2>
-
-        <p class="text-mute leading-relaxed">
-          A path that grew from building interfaces into full-stack work —  
-          shaping the logic behind them and the data that holds it all together.,
-        </p>
-
-      </div>
-
-
-      <!-- RIGHT SIDE / TIMELINE -->
-      <div class="lg:col-span-7 space-y-0">
-
-        <article *ngFor="let step of journey; let i = index" appScrollReveal [class.scroll-reveal-right]="i % 2 === 0"
-          [class.scroll-reveal-left]="i % 2 !== 0" [style.transition-delay.ms]="i * 120"
-          class="relative pl-8 pb-10 last:pb-0 border-l border-line">
-
-          <!-- Timeline circle -->
-
-          <span class="absolute -left-[7px] top-1 w-3.5 h-3.5 rounded-full bg-void border-2 border-gold"></span>
-
-
-          <!-- Step label -->
-
-          <p class="font-mono text-xs text-gold mb-2">
-            0{{ i + 1 }} / {{ step.label }}
-          </p>
-
-
-          <!-- Description -->
-
-          <p class="text-cream/90 text-lg leading-relaxed">
-            {{ step.text }}
-          </p>
-
-        </article>
-
-      </div>
-
-    </div>
+    <ol class="journey">
+      @for (step of journey; track step.label; let i = $index) {
+      <li class="milestone reveal-up" [style.--delay.s]="i * 0.07" appScrollReveal>
+        <h4 class="font-display text-lg font-bold text-gold">{{ step.label }}</h4>
+        <p class="mt-2 max-w-[60ch] text-sm sm:text-base leading-relaxed text-cream/80">{{ step.text }}</p>
+      </li>
+      }
+    </ol>
   </div>
 </section>

@@ -1,0 +1,32 @@
+<div class="deck" [class.phone]="variant === 'phone'">
+  <div #track class="track" (scroll)="onScroll()">
+    @for (image of images; track image; let n = $index) {
+      <figure class="slide">
+        @if (variant === 'web') {
+          <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        }
+        <button type="button" class="frame" (click)="expand.emit(n)"
+          [attr.aria-label]="'Enlarge ' + label + ' screenshot ' + (n + 1)">
+          <img [src]="image" [alt]="label + ' screenshot ' + (n + 1)" loading="lazy" draggable="false" />
+        </button>
+      </figure>
+    }
+  </div>
+
+  @if (images.length > 1) {
+    <button type="button" class="arrow prev" (click)="goTo(active - 1)" [disabled]="active === 0"
+      [attr.aria-label]="'Previous ' + label + ' screenshot'">‹</button>
+    <button type="button" class="arrow next" (click)="goTo(active + 1)" [disabled]="active === images.length - 1"
+      [attr.aria-label]="'Next ' + label + ' screenshot'">›</button>
+  }
+</div>
+
+@if (images.length > 1) {
+  <div class="dots">
+    @for (image of images; track image; let n = $index) {
+      <button type="button" class="dot" (click)="goTo(n)" [class.current]="active === n"
+        [attr.aria-current]="active === n ? 'true' : null"
+        [attr.aria-label]="'Go to ' + label + ' screenshot ' + (n + 1)"></button>
+    }
+  </div>
+}

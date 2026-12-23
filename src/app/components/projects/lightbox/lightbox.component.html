@@ -1,0 +1,16 @@
+<dialog #dialog class="box" [attr.aria-label]="label + ' screenshots'" (cancel)="onCancel($event)"
+  (close)="close()" (click)="onClick($event)" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+  <div class="stage">
+    <img [src]="images[index]" [alt]="label + ' screenshot ' + (index + 1)">
+  </div>
+
+  <div class="bar">
+    @if (images.length > 1) {
+      <button type="button" class="round" aria-label="Previous screenshot" (click)="previous()">‹</button>
+      <span aria-live="polite">{{ index + 1 }} of {{ images.length }}</span>
+      <button type="button" class="round" aria-label="Next screenshot" (click)="next()">›</button>
+    }
+  </div>
+
+  <button type="button" class="round close" aria-label="Close screenshot" autofocus (click)="close()">✕</button>
+</dialog>

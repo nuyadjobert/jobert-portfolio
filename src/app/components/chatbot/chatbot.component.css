@@ -4,7 +4,7 @@
     --chat-cream: rgb(var(--color-cream));
     --chat-bg: rgb(var(--color-void));
     --chat-panel: rgb(var(--color-panel));
-    --chat-border: rgba(var(--color-gold), 0.2);
+    --chat-border: rgb(var(--color-gold) / 0.2);
 
     position: relative;
     z-index: 9999;
@@ -32,18 +32,15 @@
     border-radius: 18px;
     box-shadow: var(--shadow-card);
 
-    animation: chatAppear 0.25s ease;
+    transform-origin: bottom right;
+    animation: chatAppear var(--dur-med) var(--ease-spring);
 }
 
 @keyframes chatAppear {
     from {
         opacity: 0;
-        transform: translateY(15px) scale(0.97);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+        scale: 0.85;
+        translate: 0 16px;
     }
 }
 
@@ -213,7 +210,7 @@
 }
 
 .suggestions button:hover {
-    background: rgba(var(--color-gold), 0.1);
+    background: rgb(var(--color-gold) / 0.1);
     border-color: var(--chat-gold);
 }
 
@@ -518,5 +515,66 @@
     .lourd-assistant .chat-toggle,
     .lourd-greeting {
         animation: none;
+    }
+}
+
+/* Each new bubble and suggestion block settles in */
+.message-row,
+.suggestions {
+    animation: bubbleIn var(--dur-med) var(--ease-spring) both;
+}
+
+@keyframes bubbleIn {
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+}
+
+/* Below laptop width the greeting bubble covers page text; the button is enough. */
+@media (max-width: 1023px) {
+    .lourd-greeting {
+        display: none;
+    }
+}
+
+/* Phones: a smaller button that docks in once the hero buttons have scrolled by.
+   Without scroll-timeline support it simply stays visible. */
+@media (max-width: 640px) {
+    .lourd-assistant {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .lourd-assistant .chat-toggle {
+        width: 60px;
+        height: 60px;
+    }
+
+    @supports (animation-timeline: scroll()) {
+        .lourd-assistant {
+            animation: dockIn linear both;
+            animation-timeline: scroll(root);
+            animation-range: 120px 320px;
+        }
+    }
+}
+
+@keyframes dockIn {
+    from {
+        opacity: 0;
+        visibility: hidden;
+        translate: 0 16px;
+    }
+}
+
+/* Phones: the chat header already has a close button, so drop the second one. */
+@media (max-width: 640px) {
+    .lourd-assistant .chat-toggle[aria-label="Close chat"] {
+        display: none;
+    }
+
+    .chat-window {
+        bottom: 12px;
     }
 }

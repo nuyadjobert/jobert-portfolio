@@ -1,15 +1,17 @@
-<header class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
-  [ngClass]="scrolled ? 'bg-void/80 backdrop-blur-md border-b border-line' : ''">
-  <div class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-8 py-4 gap-2">
+<header class="nav fixed top-0 inset-x-0 z-50" [class.is-scrolled]="scrolled">
+  <div class="nav-bar section-shell px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-2">
     <a routerLink="/" fragment="hero" class="font-display font-bold tracking-tight text-cream text-lg flex-shrink-0"
       (click)="close()">
       JN<span class="text-gold">.</span>
     </a>
 
-    <nav class="hidden md:flex items-center gap-8">
-      <a *ngFor="let link of links" href="javascript:void(0)" (click)="scrollTo(link.target)"
-        class="text-sm text-mute hover:text-gold transition-colors duration-300 flex items-center gap-2">
-        <span class="font-mono text-[0.62rem] text-gold/70">{{ link.id }}</span>
+    <nav class="nav-links hidden md:flex items-center" aria-label="Sections">
+      <span class="nav-pill" aria-hidden="true" [class.is-on]="indicator.width" [style.width.px]="indicator.width"
+        [style.translate]="indicator.x + 'px 0'"></span>
+      <a #navLink *ngFor="let link of links" [href]="'#' + link.target" (click)="scrollTo(link.target, $event)"
+        class="nav-link" [class.is-active]="active === link.target"
+        [attr.aria-current]="active === link.target ? 'location' : null">
+        <span class="nav-number">{{ link.id }}</span>
         {{ link.label }}
       </a>
     </nav>
@@ -22,19 +24,19 @@
         [attr.aria-pressed]="themeService.isDark()"
         [title]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
         <!-- Sun (shown in dark mode -> click for light) -->
-        <svg *ngIf="themeService.isDark()" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg *ngIf="themeService.isDark()" xmlns="http://www.w3.org/2000/svg" class="theme-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"></path>
         </svg>
         <!-- Moon (shown in light mode -> click for dark) -->
-        <svg *ngIf="!themeService.isDark()" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg *ngIf="!themeService.isDark()" xmlns="http://www.w3.org/2000/svg" class="theme-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62Z"></path>
         </svg>
       </button>
 
       <a routerLink="/resume"
         class="btn-ghost !py-1.5 !px-2.5 sm:!py-2 sm:!px-4 text-xs sm:text-sm whitespace-nowrap">Résumé</a>
-      <a href="javascript:void(0)" (click)="scrollTo('contact')"
+      <a href="#contact" (click)="scrollTo('contact', $event)" appMagnetic
         class="btn-gold !py-1.5 !px-2.5 sm:!py-2 sm:!px-4 text-xs sm:text-sm whitespace-nowrap">Let's talk</a>
 
       <button type="button"
@@ -45,10 +47,11 @@
     </div>
   </div>
 
-  <div *ngIf="open" class="md:hidden border-t border-line bg-void/95 backdrop-blur-md px-5 py-4 space-y-3">
-    <a *ngFor="let link of links" href="javascript:void(0)" (click)="scrollTo(link.target)"
-      class="block py-2 text-cream">
+  <nav *ngIf="open" class="nav-menu md:hidden" aria-label="Sections">
+    <a *ngFor="let link of links; let i = index" [href]="'#' + link.target" (click)="scrollTo(link.target, $event)"
+      class="nav-menu-link" [class.text-gold]="active === link.target" [style.--i]="i"
+      [attr.aria-current]="active === link.target ? 'location' : null">
       <span class="font-mono text-xs text-gold mr-2">{{ link.id }}</span>{{ link.label }}
     </a>
-  </div>
+  </nav>
 </header>

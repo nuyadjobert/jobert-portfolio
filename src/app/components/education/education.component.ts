@@ -1,25 +1,38 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { EDUCATION, ACHIEVEMENTS, EXPERIENCE, AWARD_IMAGE } from '../../data/portfolio-data';
-import { ScrollRevealDirective } from '../directives/scroll-reveal.directive'; // adjust path
+import { SectionHeadingComponent } from '../../shared/components/section-heading/section-heading.component';
+import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
+import { SpotlightDirective } from '../../shared/directives/spotlight.directive';
+import { CertificateViewerComponent } from './certificate-viewer/certificate-viewer.component';
 
+/** Splits "Name · kind" / "Title — issuer" strings from the data file. */
+function splitOnce(text: string, separator: string): [string, string] {
+  const [head, ...rest] = text.split(separator);
+  return [head, rest.join(separator)];
+}
 
 @Component({
   selector: 'app-education',
   standalone: true,
-  imports: [CommonModule, ScrollRevealDirective],
+  imports: [SectionHeadingComponent, ScrollRevealDirective, SpotlightDirective, CertificateViewerComponent],
   templateUrl: './education.component.html',
-  styleUrl: './education.component.css'
+  styleUrls: ['../../shared/styles/reveal-up.css', './education.component.css'],
 })
 export class EducationComponent {
-  education = EDUCATION;
-  achievements = ACHIEVEMENTS;
-  experience = EXPERIENCE;
-  awardImage = AWARD_IMAGE;
+  /** The project is what tells the jobs apart, so it leads. */
+  readonly jobs = EXPERIENCE.map((job) => {
+    const [name, kind] = splitOnce(job.org, ' · ');
+    return { ...job, name, kind };
+  });
 
-  showAchievements = false;
+  readonly awards = ACHIEVEMENTS.map((text) => {
+    const [title, issuer] = splitOnce(text, ' — ');
+    return { title, issuer };
+  });
 
-  toggleAchievements(): void {
-    this.showAchievements = !this.showAchievements;
-  }
+  readonly schools = EDUCATION;
+  readonly awardImage = AWARD_IMAGE;
+  readonly certificateAlt = `Certificate of Recognition: ${ACHIEVEMENTS[0] ?? ''}`;
+
+  viewing = false;
 }

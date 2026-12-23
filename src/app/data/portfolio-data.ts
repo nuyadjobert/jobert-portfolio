@@ -1,63 +1,12 @@
-export interface ProjectLink {
-  label: string;
-  url: string;
-}
-
-export interface ProjectTech {
-  name: string;
-  icon: string;
-}
-
-export interface Project {
-  name: string;
-  image?: string;
-  images?: string[];
-  description: string;
-  role: string;
-  tech: ProjectTech[];
-  link?: string;
-  repo?: string;
-  links?: ProjectLink[];
-  featured?: boolean;
-  icon?: string;
-  apk?: string;
-
-  category?: string;
-  year?: string;
-  background?: string;
-  problem?: string;
-  solution?: string;
-  objectives?: string[];
-  features?: ProjectFeature[];
-  architecture?: string;
-  contributions?: string[];
-  challenges?: string[];
-  applications?: ProjectApplication[];
-
-}
-
-export interface ExperienceItem {
-  org: string;
-  role: string;
-  period: string;
-  bullets: string[];
-}
-
-export interface EducationItem {
-  level: string;
-  school: string;
-  credential: string;
-  period: string;
-  note?: string;
-}
+import type { EducationItem, ExperienceItem, Project } from '../models/portfolio.model.js';
 
 export const PROFILE = {
   name: 'Noyad Jobert',
-  role: 'Front-End Developer · Full-Stack Developer · UI/UX Designer',
+  role: 'Full-Stack Developer · Web App Developer · UI/UX Designer',
   location: 'Tagum City, Davao del Norte, Philippines',
   tagline: 'I turn ideas into interfaces — then make sure everything underneath actually works.',
   bio:
-    'BSIT student at Aces Tagum College, Inc., and a front-end–focused full-stack developer. ' +
+    'Full-stack web app developer based in Tagum City. ' +
     'I care most about how an interface feels to use — the layout, the flow, the small details that make ' +
     'something intuitive — and I make sure everything behind it holds up just as well. That balance, ' +
     'crafting the experience first and building the structure to support it, is what drives how I approach every project.',
@@ -78,7 +27,7 @@ export const JOURNEY = [
   },
   {
     label: 'Now',
-    text: 'Specializing in front-end craft while still owning full-stack work — focused on shipping interfaces that people actually find easy to use.',
+    text: 'Building full-stack web apps from interface to database — focused on shipping products that people actually find easy to use.',
   },
 ];
 
@@ -91,11 +40,13 @@ export const SKILLS = {
     'Dart',
     'Kotlin',
     'Java',
+    'Rust',
     'PHP',
   ],
 
   Frontend: [
     'Angular',
+    'React',
     'Flutter',
     'Tailwind CSS',
     'Bootstrap',
@@ -123,9 +74,9 @@ export const PROJECTS: Project[] = [
     image: 'assets/theobrotect.png',
 
     description:
-      'Capstone image detector that helps identify cacao plant diseases from photos — built so farmers and researchers can get a faster first read in the field.',
+      'Image detector that helps identify cacao plant diseases from photos — built so farmers and researchers can get a faster first read in the field.',
 
-    role: 'Front-end developer · Capstone team',
+    role: 'Full-Stack Developer · Team project',
     category: 'Web & Mobile Application',
     year: '2026',
 
@@ -170,7 +121,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Web Application',
         description:
-          'The web version provides browser-based access to TheobroTect. Add a description of the actual functions available in your deployed web application.',
+          'The web version provides browser-based access to TheobroTect.',
         images: [
           'assets/T-1.png',
           'assets/T-2.png',
@@ -201,12 +152,12 @@ export const PROJECTS: Project[] = [
     ],
 
     architecture:
-      'The project includes web and mobile application clients. Describe the actual backend, API, and model integration here based on your implemented system.',
+      'The project includes web and mobile application clients.',
 
     contributions: [
       'Developed front-end screens for the mobile application.',
       'Worked on UI/UX design and the presentation of detection results.',
-      'Collaborated with the capstone team during application development.'
+      'Collaborated with the team during application development.'
     ],
 
     tech: [
@@ -320,7 +271,7 @@ export const PROJECTS: Project[] = [
 
   {
     name: 'Minute Burger Management System',
-    image: 'assets/MB.png',
+    image: 'assets/mb-1.jpg',
 
     description:
       'A branch-based inventory and cash management system for daily store operations. Crew members record shift inventory and cash counts, while Head Crew members review and verify the submitted records.',
@@ -406,24 +357,32 @@ export const PROJECTS: Project[] = [
         description:
           'A responsive web platform where crew and Head Crew members manage shift inventory, record cash counts, and review daily branch operations.',
         images: [
-          'assets/mb-1.png',
+          'assets/mb-1.jpg',
           'assets/mb-2.png',
-          'assets/mb-3.png'
+          'assets/mb-3.png',
+          'assets/mb-4.png',
+          'assets/mb-5.png',
+          'assets/mb-6.png',
+          'assets/mb-7.png',
+          'assets/mb-8.png',
+          'assets/mb-9.png',
+          'assets/mb-10.png',
+          'assets/mb-11.png'
         ],
         technologies: [
-          { name: 'Angular', icon: 'devicon-angular-plain colored' },
-          { name: 'TypeScript', icon: 'devicon-typescript-plain colored' },
-          { name: 'Tailwind CSS', icon: 'devicon-tailwindcss-original colored' }
+          { name: 'Laravel', icon: 'devicon-laravel-original colored' },
+          { name: 'React', icon: 'devicon-react-original colored' },
+          { name: 'Rust', icon: 'devicon-rust-original' }
         ]
       }
     ],
 
     architecture:
-      'The system uses Angular with TypeScript for the frontend and Laravel with PHP for the backend API. The frontend communicates with the backend through REST API endpoints, while MySQL stores branch information, inventory records, cash count details, and related operational data. Authentication and role-based access control which functions crew and Head Crew members can use.',
+      'The system is built with Laravel, React and Rust. It keeps branch, inventory and cash count records, and role-based access controls what crew, Head Crew and administrators can do.',
 
     contributions: [
-      'Designed and developed the Angular frontend for inventory and cash count workflows.',
-      'Developed backend API functionality using Laravel and PHP.',
+      'Designed and developed the React interface for inventory and cash count workflows.',
+      'Developed the backend functionality using Laravel.',
       'Implemented shift-based inventory recording and automatic inventory carry-over.',
       'Developed inventory quantity validation and correction workflows.',
       'Implemented denomination-based cash counting and serial number validation.',
@@ -433,44 +392,29 @@ export const PROJECTS: Project[] = [
     ],
 
     tech: [
-      { name: 'Angular', icon: 'devicon-angular-plain colored' },
-      { name: 'TypeScript', icon: 'devicon-typescript-plain colored' },
-      { name: 'Tailwind CSS', icon: 'devicon-tailwindcss-original colored' },
       { name: 'Laravel', icon: 'devicon-laravel-original colored' },
-      { name: 'PHP', icon: 'devicon-php-plain colored' },
-      { name: 'MySQL', icon: 'devicon-mysql-original colored' }
+      { name: 'React', icon: 'devicon-react-original colored' },
+      { name: 'Rust', icon: 'devicon-rust-original' }
     ],
 
     featured: true
   }
 ];
 
-export interface ProjectFeature {
-  title: string;
-  description: string;
-}
-
-
-export interface ProjectApplication {
-  name: string;
-  description: string;
-  images: string[];
-  technologies: ProjectTech[];
-}
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    org: 'TheobroTect · Capstone, Aces Tagum College',
-    role: 'Front-End Developer',
-    period: '2026 — Capstone',
+    org: 'TheobroTect · Team project',
+    role: 'Full-Stack Developer',
+    period: '2026',
     bullets: [
-      'Built the Flutter front end for an image-based cacao disease detector used by the capstone team.',
+      'Built the Flutter front end for an image-based cacao disease detector used by the team.',
       'Translated detection results into screens that are readable in the field, not just in a lab demo.',
       'Collaborated with the team on UI/UX decisions from first layout through the shipped repository.',
     ],
   },
   {
-    org: 'Registrar Module · Academic project',
-    role: 'Front-End / Module Developer',
+    org: 'Registrar Module · Web project',
+    role: 'Full-Stack / Module Developer',
     period: '2026',
     bullets: [
       'Implemented the registrar front-end for campus record workflows.',
@@ -482,8 +426,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'Full-Stack Developer',
     period: '2026',
     bullets: [
-      'Built the Angular front end for shift-based inventory and cash count workflows.',
-      'Developed the Laravel API and MySQL data layer behind inventory carry-over and cash validation.',
+      'Built the React interface for shift-based inventory and cash count workflows.',
+      'Developed the Laravel back end behind inventory carry-over and cash validation.',
       'Implemented Head Crew review and verification of submitted records.',
     ],
   },
@@ -494,7 +438,7 @@ export const EDUCATION: EducationItem[] = [
     level: 'College',
     school: 'Aces Tagum College, Inc.',
     credential: 'Bachelor of Science in Information Technology',
-    period: '2023 — Present · 4th year',
+    period: '2023 — Present',
     note: 'Institute of Information and Communications Technology',
   },
   {
@@ -513,7 +457,7 @@ export const EDUCATION: EducationItem[] = [
     level: 'Elementary',
     school: 'Lunga-og Elementary School', // fill in actual school name
     credential: '',
-    period: '2009-2015', // e.g. '2009 — 2015'
+    period: '2014-2015', // e.g. '2009 — 2015'
   },
 ];
 
@@ -522,3 +466,18 @@ export const ACHIEVEMENTS: string[] = [
 ];
 
 export const AWARD_IMAGE = 'assets/uiux-award.jpg';
+
+/** Jobs before and alongside study. Used by the chatbot. */
+export const WORK_HISTORY = [
+  { org: 'Gmall of Davao', role: 'Sales Associate', period: 'May 2019 to January 2023' },
+  { org: 'Chowking Abreeza', role: 'Service Crew', period: 'March 2023 to June 2023' },
+  { org: 'Minute Burger', role: 'Service Crew', period: 'November 2023 to November 2026 (resigned)' },
+];
+
+/** Shown in the About section and given to the chatbot. */
+export const HOW_I_WORK = [
+  { title: 'Understand', text: 'Learn who will use it and what they need to get done.' },
+  { title: 'Design', text: 'Shape the layout and flow first, so it feels right to use.' },
+  { title: 'Build', text: 'Connect the interface to the back end and database.' },
+  { title: 'Test & refine', text: 'Check the details, fix what gets in the way, then ship.' },
+];

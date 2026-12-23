@@ -1,0 +1,71 @@
+/* Shared motion tokens and effects. See docs/features/design-and-animation.md */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.067 22.3%,
+    1.089 25.2%, 1.078 27.6%, 1.033 33.3%, 1.001 39.2%, 0.985 45%, 0.996 58.2%, 1.001 71%, 1);
+  --dur-fast: 0.2s;
+  --dur-med: 0.5s;
+  --dur-slow: 0.9s;
+}
+
+/* Spotlight + tilt (appSpotlight). `rotate`-free so it does not fight reveal transforms. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(var(--color-gold) / 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+.spotlight.scroll-visible:hover,
+.spotlight:not(.scroll-reveal-left):not(.scroll-reveal-right):hover {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+.magnetic {
+  transition: translate var(--dur-med) var(--ease-spring), background-color var(--dur-fast), color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    z-index: 90;
+    background: linear-gradient(90deg, rgb(var(--color-gold)), rgb(var(--color-flare)));
+    transform-origin: left;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}

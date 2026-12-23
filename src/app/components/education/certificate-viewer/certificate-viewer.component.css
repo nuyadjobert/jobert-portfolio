@@ -1,0 +1,61 @@
+/* The width follows the screen height too, so the whole certificate fits. */
+.viewer {
+  width: min(94vw, 72rem, calc((100dvh - 11rem) * 1.428 + 2rem));
+  min-width: min(94vw, 20rem);
+  max-width: none;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 1.25rem;
+  background: rgb(var(--color-panel));
+  color: rgb(var(--color-cream));
+}
+
+.viewer::backdrop {
+  background: rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.frame {
+  padding: 1rem;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.full {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: rgb(var(--color-gold));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] {
+    animation: open 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}

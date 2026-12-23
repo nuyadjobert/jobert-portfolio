@@ -1,71 +1,94 @@
 <section id="hero" class="hero" aria-label="Introduction">
-  <div class="hero-decor" aria-hidden="true">
-    <span class="hero-triangle"></span>
-    <span class="hero-ring hero-ring-a"></span>
-    <span class="hero-ring hero-ring-b"></span>
-    <span class="blob blob-a"></span>
-    <span class="blob blob-b"></span>
-    <span class="blob blob-c"></span>
-    <span class="blob blob-d"></span>
-    <span class="particle p1"></span>
-    <span class="particle p2"></span>
-    <span class="particle p3"></span>
-    <span class="particle p4"></span>
-    <span class="particle p5"></span>
-    <span class="particle p6"></span>
-  </div>
-
-  <div class="hero-inner">
-    <div class="hero-stage">
-      <ul class="hero-dots" aria-hidden="true">
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-      </ul>
-
-      <div class="portrait-wrap">
-        <div class="portrait-orb"></div>
-        <div class="portrait-halo"></div>
-        <figure class="portrait-cut">
-          <img
-            [src]="profile.photo"
-            [alt]="'Professional portrait of ' + profile.name"
-            class="portrait-photo"
-            width="640"
-            height="800"
-          />
-        </figure>
-      </div>
-    </div>
-
+  <div class="hero-inner section-shell px-5 sm:px-8 lg:px-12">
     <div class="hero-copy">
-      <p class="hero-kicker reveal">
+      <p class="hero-status enter" style="--delay: 0.05s">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+          <circle cx="12" cy="9.5" r="2.4" />
+        </svg>
         {{ profile.location }}
       </p>
 
       <h1 class="hero-title">
-        <span class="hero-title-main">app/web</span>
-        <span class="hero-title-sub">Developer</span>
+        <span class="sr-only">{{ titleLines[0].text }} {{ titleLines[1].text }}</span>
+        <span *ngFor="let line of titleLines; let i = index" class="title-line" [class.title-line-sub]="i === 1"
+          aria-hidden="true">
+          <span *ngFor="let c of line.chars" class="title-char" [style.--i]="c.order">{{ c.char }}</span>
+        </span>
       </h1>
 
-      <p class="section-kicker hero-role role-typewriter">
-        {{ currentRole }}<span class="role-cursor" aria-hidden="true"></span>
+      <p class="hero-role enter" style="--delay: 0.7s">
+        <span class="sr-only">{{ roles.join(', ') }}</span>
+        <span aria-hidden="true">{{ currentRole }}<span class="role-cursor"></span></span>
       </p>
 
-      <p class="hero-intro reveal reveal-d4">
-        {{ profile.tagline }}
-      </p>
+      <p class="hero-intro enter" style="--delay: 0.8s">{{ profile.tagline }}</p>
 
-      <div class="hero-actions reveal reveal-d5">
-        <a href="#projects" class="btn-gold">Explore My Work</a>
-        <a href="#contact" class="btn-ghost">Let's Talk</a>
+      <div class="hero-cta enter" style="--delay: 0.9s">
+        <div class="hero-actions">
+          <a href="#projects" class="btn-gold" appMagnetic>Explore My Work</a>
+          <a href="#contact" class="btn-ghost" appMagnetic>Let's Talk</a>
+        </div>
+
+        <ul class="hero-socials" aria-label="Find me online">
+          <li>
+            <a [href]="profile.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49v-1.9c-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.2 10.2 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a [href]="profile.facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+              title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a [href]="'mailto:' + profile.email" aria-label="Email" title="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <ul class="hero-stack enter" style="--delay: 1s" aria-label="Core technologies">
+        <li *ngFor="let tech of stack" class="skill-chip">
+          <i [class]="tech.icon" aria-hidden="true"></i>{{ tech.name }}
+        </li>
+      </ul>
+
+      <dl class="hero-facts enter" style="--delay: 1.1s">
+        <div *ngFor="let fact of facts" class="hero-fact">
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero-stage">
+      <div class="portrait-wrap">
+        <div class="portrait-orb" aria-hidden="true"></div>
+        <div class="portrait-halo" aria-hidden="true"></div>
+        <figure class="portrait-cut">
+          <img [src]="profile.photo" [alt]="'Professional portrait of ' + profile.name" class="portrait-photo"
+            width="640" height="800" fetchpriority="high" />
+        </figure>
       </div>
     </div>
   </div>
 
-  <a href="#about" class="scroll-cue hero-scroll">
-    <span class="hero-scroll-line"></span>
+  <a href="#about" class="hero-scroll">
+    <span class="hero-scroll-line" aria-hidden="true"></span>
     Scroll
   </a>
 </section>

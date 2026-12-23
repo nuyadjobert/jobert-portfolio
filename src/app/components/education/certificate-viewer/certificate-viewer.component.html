@@ -1,0 +1,12 @@
+<!-- (close) covers browsers that close the dialog without a cancelable Escape. -->
+<dialog #dialog class="viewer" aria-labelledby="certificate-title" (click)="onClick($event)"
+  (cancel)="onCancel($event)" (close)="closed.emit()">
+  <div class="frame">
+    <div class="bar">
+      <h2 id="certificate-title" class="font-display text-base sm:text-lg font-bold text-cream">{{ heading }}</h2>
+      <button type="button" class="btn-ghost shrink-0" (click)="closed.emit()">Close</button>
+    </div>
+    <img [src]="src" [alt]="alt" width="2048" height="1434" />
+    <a class="full" [href]="src" target="_blank" rel="noopener">Open full-size image</a>
+  </div>
+</dialog>

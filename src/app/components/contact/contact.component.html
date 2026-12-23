@@ -1,20 +1,55 @@
-<section id="contact" class="px-5 sm:px-8 py-24 sm:py-32">
-  <div class="max-w-6xl mx-auto card-frame px-8 py-16 sm:px-16 sm:py-20 text-center">
-    <p class="section-kicker mb-6 relative z-10">05 — Contact</p>
-    <h2 class="font-display text-4xl sm:text-6xl font-bold relative z-10 mb-6">
-      Let’s build something<br class="hidden sm:block" /> worth shipping.
-    </h2>
-    <p class="text-mute max-w-lg mx-auto relative z-10 mb-4">
-      Open to front-end, full-stack roles, and collaborations.
-    </p>
-    <a [href]="'mailto:' + profile.email" class="relative z-10 inline-block text-gold mb-10">
-      {{ profile.email }}
-    </a>
-    <div class="relative z-10 flex flex-wrap justify-center gap-3">
-      <a [href]="'mailto:' + profile.email" class="btn-gold">Email me</a>
-      <a [href]="profile.github" target="_blank" rel="noopener" class="btn-ghost">GitHub</a>
-      <a [href]="profile.facebook" target="_blank" rel="noopener" class="btn-ghost">Facebook</a>
-      <a routerLink="/resume" class="btn-ghost">Résumé</a>
+<section id="contact" class="py-20 sm:py-24 lg:py-28">
+  <div class="section-shell px-5 sm:px-8 lg:px-12">
+    <app-section-heading index="05" label="Contact"></app-section-heading>
+
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-14 lg:items-center">
+      <div class="lg:col-span-5">
+        <h2 class="section-title text-cream">Let’s work together</h2>
+        <p class="mt-4 max-w-[42ch] text-base sm:text-lg text-mute">
+          Open to full-stack and web app developer roles, and collaborations. Email is the best way to reach me.
+        </p>
+        <p class="mt-5 text-sm text-mute">Based in {{ profile.location }}</p>
+      </div>
+
+      <ul class="grid gap-3 sm:grid-cols-3 lg:col-span-7">
+        <li class="sm:col-span-3 reveal-up" appScrollReveal>
+          <a [href]="mailto" class="card card-primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3.5 7 8.5 6 8.5-6" />
+            </svg>
+            <span class="min-w-0">
+              <span class="title">Email me</span>
+              <span class="detail">{{ profile.email }}</span>
+            </span>
+          </a>
+        </li>
+
+        @for (link of links; track link.label) {
+        <li class="reveal-up" [style.--delay]="($index + 1) * 0.08 + 's'" appScrollReveal>
+          @if (link.external) {
+          <a [href]="link.url" target="_blank" rel="noopener" class="card card-small">
+            <ng-container *ngTemplateOutlet="body; context: { $implicit: link }"></ng-container>
+          </a>
+          } @else {
+          <a [routerLink]="link.url" class="card card-small">
+            <ng-container *ngTemplateOutlet="body; context: { $implicit: link }"></ng-container>
+          </a>
+          }
+        </li>
+        }
+      </ul>
     </div>
   </div>
 </section>
+
+<ng-template #body let-link>
+  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path [attr.d]="link.icon" />
+  </svg>
+  <span class="min-w-0">
+    <span class="title">{{ link.label }}</span>
+    <span class="detail">{{ link.detail }}</span>
+  </span>
+</ng-template>

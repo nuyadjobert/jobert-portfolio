@@ -1,0 +1,152 @@
+<dialog #dialog class="sheet" role="dialog" aria-modal="true" aria-labelledby="case-study-title"
+  (cancel)="onCancel($event)" (close)="onDialogClose($event)" (click)="onClick($event)">
+
+  <div class="panel">
+    <button type="button" class="close" aria-label="Close" autofocus (click)="close()">✕</button>
+
+    <div #scroller class="scroller" (scroll)="onScroll()">
+      <header class="hero pad pt-8 pb-5">
+        <h2 id="case-study-title" class="title font-display text-2xl sm:text-4xl font-bold mb-2 pr-10">
+          {{ project.name }}
+        </h2>
+        <p class="text-mute leading-7 max-w-[80ch] mb-4">{{ project.description }}</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Role</dt>
+            <dd>{{ project.role }}</dd>
+          </div>
+          @if (project.category) {
+            <div>
+              <dt>Type</dt>
+              <dd>{{ project.category }}</dd>
+            </div>
+          }
+          @if (project.year) {
+            <div>
+              <dt>Year</dt>
+              <dd>{{ project.year }}</dd>
+            </div>
+          }
+          @if (project.tech.length) {
+            <div>
+              <dt>Stack</dt>
+              <dd class="flex flex-wrap gap-2">
+                @for (t of project.tech; track t.name) {
+                  <span class="chip inline-flex items-center gap-2"><i [class]="t.icon" aria-hidden="true"></i>{{ t.name }}</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+
+        @if (links.length) {
+          <div class="flex flex-wrap gap-2 mt-4">
+            @for (link of links; track link.url; let first = $first) {
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="link"
+                [class.btn-gold]="first" [class.btn-ghost]="!first">{{ link.label }}</a>
+            }
+          </div>
+        }
+      </header>
+
+      @if (sections.length > 1) {
+        <nav #nav class="tabs" aria-label="Case study sections">
+          @for (s of sections; track s.id) {
+            <button type="button" [attr.aria-current]="current === s.id ? 'true' : null" (click)="jumpTo(s.id)">
+              {{ s.label }}
+            </button>
+          }
+        </nav>
+      }
+
+      @if (project.applications?.length) {
+        <section id="case-screens" class="block pad">
+          <h3 class="heading">Screens</h3>
+          <app-case-screens [applications]="project.applications!" (lightboxOpen)="onLightbox($event)">
+          </app-case-screens>
+        </section>
+      } @else if (project.image) {
+        <div class="block pad">
+          <img [src]="project.image" [alt]="project.name + ' preview'" class="preview">
+        </div>
+      }
+
+      @if (hasOverview) {
+        <section id="case-overview" class="block pad">
+          <h3 class="heading">Overview</h3>
+
+          @if (project.background) {
+            <p class="max-w-[68ch] leading-7 mb-6">{{ project.background }}</p>
+          }
+
+          @if (project.problem || project.solution) {
+            <div class="pair mb-6">
+              @if (project.problem) {
+                <div class="box">
+                  <h4>The problem</h4>
+                  <p>{{ project.problem }}</p>
+                </div>
+              }
+              @if (project.solution) {
+                <div class="box solved">
+                  <h4>The solution</h4>
+                  <p>{{ project.solution }}</p>
+                </div>
+              }
+            </div>
+          }
+
+          @if (project.objectives?.length) {
+            <h4 class="sub">Goals</h4>
+            <ul class="checks mb-6">
+              @for (item of project.objectives; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+
+          @if (project.architecture) {
+            <h4 class="sub">How it's built</h4>
+            <p class="max-w-[68ch] text-mute leading-7">{{ project.architecture }}</p>
+          }
+        </section>
+      }
+
+      @if (project.features?.length) {
+        <section id="case-features" class="block pad">
+          <h3 class="heading">Features</h3>
+          <ul class="features">
+            @for (f of project.features; track f.title) {
+              <li class="box">
+                <h4>{{ f.title }}</h4>
+                <p>{{ f.description }}</p>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (project.contributions?.length || project.challenges?.length) {
+        <section id="case-work" class="block pad">
+          <h3 class="heading">My work</h3>
+          @if (project.contributions?.length) {
+            <ul class="checks">
+              @for (item of project.contributions; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+          @if (project.challenges?.length) {
+            <h4 class="sub mt-6">Challenges</h4>
+            <ul class="checks">
+              @for (item of project.challenges; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+        </section>
+      }
+    </div>
+  </div>
+</dialog>

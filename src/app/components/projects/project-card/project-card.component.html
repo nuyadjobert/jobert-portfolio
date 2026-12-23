@@ -1,0 +1,53 @@
+<article appSpotlight [tilt]="true" class="card card-frame" [class.featured]="project.featured"
+  [class.flip]="flip">
+
+  <div class="content">
+    <h3 class="title font-display text-2xl sm:text-3xl font-bold mb-1">{{ project.name }}</h3>
+    @if (project.category || project.year) {
+      <p class="text-sm text-mute mb-4">
+        {{ project.category }}@if (project.category && project.year) {, }{{ project.year }}
+      </p>
+    }
+
+    <p class="leading-relaxed mb-4 max-w-[60ch]">{{ project.description }}</p>
+    <p class="text-sm text-gold mb-5">{{ project.role }}</p>
+
+    <ul class="flex flex-wrap gap-2 mb-7" aria-label="Tech stack">
+      @for (t of project.tech; track t.name) {
+        <li class="chip inline-flex items-center gap-2">
+          <i [class]="t.icon" aria-hidden="true"></i>{{ t.name }}
+        </li>
+      }
+    </ul>
+
+    <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+      <!-- Its ::after stretches over the card, so the whole card opens the case study. -->
+      <button #trigger type="button" class="view btn-gold" aria-haspopup="dialog"
+        [attr.aria-label]="'View case study: ' + project.name" (click)="open(trigger)">
+        View case study
+      </button>
+
+      @if (project.link) {
+        <a [href]="project.link" target="_blank" rel="noopener noreferrer" class="action">Visit website</a>
+      }
+      @if (project.apk) {
+        <a [href]="project.apk" target="_blank" rel="noopener noreferrer" class="action">Download Android APK</a>
+      }
+      @if (project.repo) {
+        <a [href]="project.repo" target="_blank" rel="noopener noreferrer" class="action">GitHub repository</a>
+      }
+      @for (extra of project.links; track extra.url) {
+        <a [href]="extra.url" target="_blank" rel="noopener noreferrer" class="action">{{ extra.label }}</a>
+      }
+    </div>
+  </div>
+
+  @if (project.image) {
+    <div class="media">
+      <img [src]="project.image" [alt]="project.name + ' preview'" loading="lazy" />
+      @if (screenCount) {
+        <span class="count chip" aria-hidden="true">{{ screenCount }} screenshots</span>
+      }
+    </div>
+  }
+</article>

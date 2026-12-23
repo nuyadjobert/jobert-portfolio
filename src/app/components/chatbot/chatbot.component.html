@@ -28,20 +28,18 @@
 
         <div class="bot-info">
             <h3>Lourd Zion</h3>
-            <p><span class="online-dot"></span> Online · Jobert's AI Assistant</p>
+            <p><span class="online-dot"></span> Online · Jobert's assistant</p>
         </div>
 
         <button class="close-button" (click)="toggleChat()">✕</button>
     </div>
 
     <!-- Messages -->
-    <div class="chat-body">
+    <div class="chat-body" #body aria-live="polite">
 
         <div *ngFor="let message of messages" class="message-row" [class.user-row]="message.role === 'user'">
             <div class="message-bubble" [class.user-message]="message.role === 'user'"
-                [class.bot-message]="message.role === 'assistant'">
-                {{ message.content }}
-            </div>
+                [class.bot-message]="message.role === 'assistant'">{{ message.content }}</div>
         </div>
 
         <!-- Typing Indicator -->
@@ -67,9 +65,9 @@
     <!-- Input -->
     <form class="chat-input-area" (ngSubmit)="sendMessage()">
         <input type="text" name="userInput" [(ngModel)]="userInput" placeholder="Ask Lourd Zion anything..."
-            autocomplete="off" [disabled]="isLoading" maxlength="1000" />
+            autocomplete="off" [disabled]="isLoading" [maxlength]="maxLength" />
 
-        <button type="submit" [disabled]="!userInput.trim() || isLoading" aria-label="Send message">
+        <button type="submit" [disabled]="!userInput.trim() || isLoading || coolingDown" aria-label="Send message">
             ➤
         </button>
     </form>
